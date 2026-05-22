@@ -22,7 +22,7 @@
     <preference name="GradlePluginGoogleServicesVersion" value="4.3.15" />
     <platform name="android">
         <edit-config file="app/src/main/AndroidManifest.xml" mode="merge" target="/manifest/application" xmlns:android="http://schemas.android.com/apk/res/android">
-            <application android:networkSecurityConfig="@xml/network_security_config" />
+            <application android:networkSecurityConfig="@xml/network_security_config" android:usesCleartextTraffic="true" />
         </edit-config>
         <preference name="AndroidEdgeToEdge" value="false" />
         <preference name="android-minSdkVersion" value="26" />
@@ -63,7 +63,12 @@
     </platform>
     <plugin name="cordova-plugin-statusbar" spec="2.4.2" />
     <plugin name="cordova-plugin-device" spec="2.0.2" />
+    <preference name="Scheme" value="http" />
+    <preference name="Hostname" value="localhost" />
     <plugin name="cordova-plugin-ionic-webview" spec="^4.0.0" />
     <plugin name="cordova-plugin-ionic-keyboard" spec="^2.0.5" />
+    <plugin name="cordova-plugin-camera" spec="6.0.0" />
+    <plugin name="cordova-plugin-fingerprint-aio" spec="^6.0.1" />
+    <plugin name="cordova-plugin-secure-storage-echo" spec="^5.1.1" />
     <content src="index.html" />
 </widget>
