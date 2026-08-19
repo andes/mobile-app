@@ -79,11 +79,39 @@ export class TurnosPage implements OnDestroy, OnInit {
     }
 
     buscarPrestacion() {
-
-        // Se guarda lista de turnos vigentes
         this.storage.set('turnos', { turnos: this.turnos });
-        this.router.navigate(['/turnos/prestaciones'], { queryParams: { idPaciente: this.idPaciente } });
+        const esNativo = this.platform.is('cordova') || this.platform.is('capacitor');
 
+        if ((this.platform.is('android') || this.platform.is('ios')) && esNativo) {
+
+            // Fuerza el pedido de permiso de GPS antes de intentar geolocalizar
+            this.checker.diagnostic.isLocationEnabled().then((enabled: boolean) => {
+                // GPS activado?
+                if (enabled) {
+                    // Hay permisos para acceder a datos de GPS?
+                    this.gMaps.getGeolocation().then(value => {
+                        this.router.navigate(['/turnos/prestaciones'], { queryParams: { idPaciente: this.idPaciente } });
+                    });
+                } else {
+                    // Sin permiso para GPS, muestra mensaje "Activar por favor" en HTML
+                    this.solicitarUbicacion();
+
+                    // Espera a que se active, reintenta acceder a la geolocalización
+                    this.platform.resume.subscribe(() => {
+                        this.gMaps.getGeolocation().then(value => {
+                            this.router.navigate(['/turnos/prestaciones'], { queryParams: { idPaciente: this.idPaciente } });
+                        });
+                    });
+                }
+            }).catch(error => {
+                console.error('Error al verificar el GPS nativo:', error);
+                // Fallback por si falla el plugin nativo
+                this.router.navigate(['/turnos/prestaciones'], { queryParams: { idPaciente: this.idPaciente } });
+            });
+        } else {
+            // Si estás en el navegador web o no hay entorno nativo, pasa directo
+            this.router.navigate(['/turnos/prestaciones'], { queryParams: { idPaciente: this.idPaciente } });
+        }
     }
 
     abrirHistorial() {
