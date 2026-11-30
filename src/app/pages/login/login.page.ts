@@ -15,6 +15,11 @@ export class LoginPage implements OnInit {
     loading = false;
     emailRegex = /[a-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*@(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]*[a-z0-9])?/;
     activacion = false;
+    public mostrarPassword: { [key: string]: boolean } = {};
+
+    public togglePassword(field: string) {
+        this.mostrarPassword[field] = !this.mostrarPassword[field];
+    }
 
     constructor(
         public authService: AuthProvider,

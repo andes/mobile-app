@@ -25,14 +25,35 @@
                        type="email" autoCapitalize="none">
 
                 <div *ngIf="expand">
-                    <input class="md rounded block outline" placeholder="Contraseña actual" [(ngModel)]="oldPassword"
-                           type="password" autoCapitalize="none">
+                    <div class="password-field">
+                        <input class="md rounded block outline" placeholder="Contraseña actual" [(ngModel)]="oldPassword"
+                               [type]="mostrarPassword['oldPassword'] ? 'text' : 'password'" autoCapitalize="none">
+                        <button type="button" class="password-toggle" (click)="togglePassword('oldPassword')"
+                                [attr.aria-label]="mostrarPassword['oldPassword'] ? 'Ocultar contraseña' : 'Mostrar contraseña'"
+                                [attr.aria-pressed]="mostrarPassword['oldPassword']">
+                            <ion-icon [name]="mostrarPassword['oldPassword'] ? 'eye-off-outline' : 'eye-outline'"></ion-icon>
+                        </button>
+                    </div>
 
-                    <input class="md rounded block outline" placeholder="Nueva contraseña" [(ngModel)]="password"
-                           type="password" autoCapitalize="none">
+                    <div class="password-field">
+                        <input class="md rounded block outline" placeholder="Nueva contraseña" [(ngModel)]="password"
+                               [type]="mostrarPassword['password'] ? 'text' : 'password'" autoCapitalize="none">
+                        <button type="button" class="password-toggle" (click)="togglePassword('password')"
+                                [attr.aria-label]="mostrarPassword['password'] ? 'Ocultar contraseña' : 'Mostrar contraseña'"
+                                [attr.aria-pressed]="mostrarPassword['password']">
+                            <ion-icon [name]="mostrarPassword['password'] ? 'eye-off-outline' : 'eye-outline'"></ion-icon>
+                        </button>
+                    </div>
 
-                    <input class="md rounded block outline" placeholder="Repita contraseña" [(ngModel)]="password2"
-                           type="password" autoCapitalize="none">
+                    <div class="password-field">
+                        <input class="md rounded block outline" placeholder="Repita contraseña" [(ngModel)]="password2"
+                               [type]="mostrarPassword['password2'] ? 'text' : 'password'" autoCapitalize="none">
+                        <button type="button" class="password-toggle" (click)="togglePassword('password2')"
+                                [attr.aria-label]="mostrarPassword['password2'] ? 'Ocultar contraseña' : 'Mostrar contraseña'"
+                                [attr.aria-pressed]="mostrarPassword['password2']">
+                            <ion-icon [name]="mostrarPassword['password2'] ? 'eye-off-outline' : 'eye-outline'"></ion-icon>
+                        </button>
+                    </div>
 
                 </div>
             </div>

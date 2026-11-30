@@ -21,14 +21,25 @@
 
 
     <form novalidate (ngSubmit)="onSubmit(formRegistro)" [formGroup]="formRegistro">
-        <div>
+        <div class="password-field">
             <input class="md rounded block outline" placeholder="Nueva contraseña" formControlName="password"
-                   type="password" [formGroup]="formRegistro" autocomplete="off" />
+                   [type]="mostrarPassword['password'] ? 'text' : 'password'" [formGroup]="formRegistro" autocomplete="off" />
+            <button type="button" class="password-toggle" (click)="togglePassword('password')"
+                    [attr.aria-label]="mostrarPassword['password'] ? 'Ocultar contraseña' : 'Mostrar contraseña'"
+                    [attr.aria-pressed]="mostrarPassword['password']">
+                <ion-icon [name]="mostrarPassword['password'] ? 'eye-off-outline' : 'eye-outline'"></ion-icon>
+            </button>
         </div>
 
-        <div>
+        <div class="password-field">
             <input class="md rounded block outline" placeholder="Confirmar nueva contraseña"
-                   formControlName="confirmarPassword" type="password" [formGroup]="formRegistro" autocomplete="off" />
+                   formControlName="confirmarPassword" [type]="mostrarPassword['confirmarPassword'] ? 'text' : 'password'"
+                   [formGroup]="formRegistro" autocomplete="off" />
+            <button type="button" class="password-toggle" (click)="togglePassword('confirmarPassword')"
+                    [attr.aria-label]="mostrarPassword['confirmarPassword'] ? 'Ocultar contraseña' : 'Mostrar contraseña'"
+                    [attr.aria-pressed]="mostrarPassword['confirmarPassword']">
+                <ion-icon [name]="mostrarPassword['confirmarPassword'] ? 'eye-off-outline' : 'eye-outline'"></ion-icon>
+            </button>
         </div>
         <ion-text color="light" class="ion-margin-start"
                   *ngIf="formRegistro.controls.confirmarPassword.errors?.MatchPassword">
