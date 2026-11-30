@@ -15,7 +15,12 @@ export class ValidarCodigoProfesionalPage implements OnInit {
     public reset: any = {};
     public loading = false;
     public usernamePreloaded = false;
+    public mostrarPassword: { [key: string]: boolean } = {};
     @ViewChild(IonContent) content: IonContent;
+
+    public togglePassword(field: string) {
+        this.mostrarPassword[field] = !this.mostrarPassword[field];
+    }
 
     constructor(
         private authProvider: AuthProvider,

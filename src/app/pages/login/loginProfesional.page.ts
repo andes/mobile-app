@@ -17,6 +17,11 @@ export class LoginProfesionalPage {
     loading = false;
     dniRegex = /^[0-9]{7,8}$/;
     activacion = false;
+    public mostrarPassword: { [key: string]: boolean } = {};
+
+    public togglePassword(field: string) {
+        this.mostrarPassword[field] = !this.mostrarPassword[field];
+    }
 
     constructor(
         public authService: AuthProvider,
