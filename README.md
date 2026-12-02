@@ -222,7 +222,7 @@ npm ci
 
 # Configuración de environment
 
-Crear el archivo de entorno para desarrollo:
+Crear:
 
 ```bash
 src/environments/environment.ts
@@ -241,12 +241,10 @@ cp src/environments/environment.ts.example \
    src/environments/environment.ts
 ```
 
-> `src/environments/environment.ts` corresponde al entorno de desarrollo.
-
-Para demo completar:
+Para desarrollo completar:
 
 ```bash
-environment.demo.ts
+environment.dev.ts
 ```
 
 Para producción completar:
@@ -259,16 +257,26 @@ environment.prod.ts
 
 # Firebase / google-services.json
 
-El proyecto utiliza tres archivos Firebase en la raíz del repositorio:
+El proyecto requiere el archivo:
 
 ```text
-google-services.json          # desarrollo
-google-services-demo.json     # release demo
-google-services-prod.json     # release producción
+google-services.json
 ```
 
-Al crear o recrear `platforms/android`, este archivo debe copiarse hacia la plataforma Android como se verá en el próximo paso.
+Ubicarlo en la raíz del proyecto.
 
+Durante el build se copia automáticamente hacia:
+
+```text
+platforms/android/app/google-services.json
+```
+
+Si fuera necesario copiarlo manualmente:
+
+```bash
+cp google-services.json \
+   platforms/android/app/google-services.json
+```
 
 ---
 
@@ -313,76 +321,34 @@ Si este paso falla, verificar:
 
 ---
 
-## 3. Copiar google-service.json
-
-```bash
-cp google-services.json platforms/android/app/google-services.json
-```
-
----
-
-### Aclaración
-
-Los 3 pasos anteriores pueden resumirse con el script para desarrollo:
-
-```bash
-npm run prepare:dev
-```
-
-Hasta este paso, normalmente sólo es necesario la primera vez que se configura el proyecto o cuando se recrea completamente la plataforma Android.
-
----
-
-## 4. Build Android
+## 3. Build Android
 
 ### Debug
 
 ```bash
 npx ionic cordova build android
 ```
+
+### Release
+
+```bash
+npx ionic cordova build android --release
+```
+
 ---
 
 
-## Ejecutar como aplicación web para desarrollo
+## Preparación Android (primera vez)
 
-La app puede levantarse en un navegador para desarrollo local usando el servidor de Angular/Ionic, sin necesidad de agregar una plataforma Cordova.
-
-Para eso, configurar `src/environments/environment.ts` con las URLs del entorno que se quiera usar.
-
-Luego ejecutar:
+Luego de instalar dependencias, preparar Android:
 
 ```bash
-npm start -- --host 127.0.0.1 --port 4200
+npx ionic cordova resources android
+
+npx ionic cordova platform add android
 ```
 
-La pantalla inicial queda disponible en:
-
-```text
-http://127.0.0.1:4200/mobile/home
-```
-
-Tener en cuenta que este modo sirve principalmente para desarrollo y pruebas visuales. Algunas funcionalidades dependen de plugins nativos de Cordova y pueden no estar disponibles o comportarse distinto en navegador.
-
----
-
-### Build para plataforma browser
-
-El proyecto también incluye un script para compilar usando la plataforma `browser` de Cordova:
-
-```bash
-npm run build:browser
-```
-
-Este comando no genera un ejecutable móvil como `.apk`, `.aab` o `.ipa`. Genera archivos web estáticos dentro de la plataforma Cordova Browser.
-
-Para usarlo, la plataforma `browser` debe estar agregada en el proyecto:
-
-```bash
-npx ionic cordova platform add browser
-```
-
-Este build puede servir para pruebas o despliegues web puntuales, pero no reemplaza el build Android de la aplicación mobile.
-
+Estos pasos normalmente sólo son necesarios la primera vez que se configura el proyecto o cuando se recrea completamente la plataforma Android.
 
 ---
 
@@ -401,7 +367,10 @@ npx ionic cordova run android --device
 Modo recomendado para desarrollo:
 
 ```bash
-npx ionic cordova run android -l --external --device
+npx ionic cordova run android \
+  -l \
+  --external \
+  --device
 ```
 
 Esto permite:
@@ -426,7 +395,7 @@ para permitir conexiones HTTP locales durante desarrollo.
 Esto es necesario especialmente para:
 
 ```bash
-ionic cordova run android -l --external --device
+npx ionic cordova run android -l --external --device
 ```
 
 ya que el servidor de desarrollo utiliza:
@@ -515,11 +484,6 @@ Reglas:
 
 ## Generar release
 
-Los scripts de release utilizan los archivos Firebase correspondientes:
-
-- Demo: `google-services-demo.json`
-- Producción: `google-services-prod.json`
-
 Con el directorio limpio:
 
 ### Desarrollo
@@ -569,7 +533,8 @@ npm ci
 npx ionic cordova resources android
 npx ionic cordova platform add android
 
-cp google-services.json platforms/android/app/google-services.json
+cp google-services.json \
+   platforms/android/app/google-services.json
 
 npx ionic cordova build android --no-interactive
 ```
