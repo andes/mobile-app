@@ -52,7 +52,7 @@ page-profile-paciente {
 }
 
 .card-datos {
-  --ion-card-background: #fdfdfd17;
+  --ion-card-background: var(--andes-superficie-sutil);
 
   .header-content {
     display: flex;
@@ -64,7 +64,7 @@ page-profile-paciente {
       margin-left: 2rem;
       font-size: 3.5rem;
       margin-top: 1rem;
-      color: #1085e9;
+      color: var(--andes-acento);
 
     }
 
@@ -89,7 +89,7 @@ page-profile-paciente {
 }
 
 .card-dom-cont {
-  --ion-card-background: #fdfdfd17;
+  --ion-card-background: var(--andes-superficie-sutil);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -102,7 +102,7 @@ page-profile-paciente {
 
     margin-left: 2rem;
     font-size: 2.5rem;
-    color: #1085e9;
+    color: var(--andes-acento);
     width: 60px;
     height: 60px;
     border-radius: 50%;
@@ -110,7 +110,7 @@ page-profile-paciente {
 
   .avatar-circulo ion-icon {
     font-size: 28px;
-    color: #000;
+    color: var(--andes-texto-principal);
   }
 
   ion-card-header {
@@ -126,8 +126,8 @@ page-profile-paciente {
 
 .cuadro-azul {
   text-transform: uppercase;
-  color: #1085e9;
-  border: 1.5px solid #1085e9;
+  color: var(--andes-accion-primaria);
+  border: 1.5px solid var(--andes-accion-primaria);
   border-width: medium;
   padding: 3px 5px;
   display: inline-block;
@@ -137,17 +137,15 @@ page-profile-paciente {
 .input-redondeado {
   border: 2px solid;
   border-radius: 25px;
-  border-color: #1085e9;
-  border-radius: 25px;
-  border-color: #1085e9;
+  border-color: var(--andes-borde);
   --padding-start: 12px;
   --padding-end: 12px;
   --highlight-background: rgba(255, 255, 255, 0);
 
 }
 
-  .titulo-blanco-negrita {
-    color: white;
+  .titulo-negrita {
+    color: var(--andes-texto-principal);
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -169,7 +167,7 @@ page-profile-paciente {
       .datos-resumen {
         font-size: 0.85rem;
         font-weight: normal;
-        color: #ffffffb3;
+        color: var(--andes-texto-secundario);
 
         p {
           margin: 0;
@@ -179,16 +177,16 @@ page-profile-paciente {
     }
   }
 
-.titulo-blanco {
-  color: white;
+.texto-titulo {
+  color: var(--andes-texto-principal);
 }
 
 .azul-negrita {
-  color: #1085e9;
+  color: var(--andes-accion-primaria);
 }
 
-.item-borde-blanco {
-  --border-color: #ffffff4a;
+.item-con-borde {
+  --border-color: var(--andes-separador);
 }
 
 .item-sin-borde {
@@ -230,12 +228,12 @@ page-profile-paciente {
   text-align: center;
   margin: 0 auto;
   margin-top: 20px;
-  color: white;
+  color: var(--andes-texto-principal);
 }
 
 .titulo-input {
   margin-left: 20px;
-  color: white;
+  color: var(--andes-texto-principal);
   font-weight: bold;
   margin-bottom: 10px;
 }

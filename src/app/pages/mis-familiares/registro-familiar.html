@@ -32,19 +32,19 @@
                 <input formControlName="tramite" type="hidden" id="tramite" />
                 <ng-container *ngIf="scanValido">
                     <ion-item>
-                        <ion-label color="light">
+                        <ion-label>
                             <h5>Apellido y Nombre</h5>
                             <h2>{{ nombreApellido }}</h2>
                         </ion-label>
                     </ion-item>
                     <ion-item>
-                        <ion-label color="light">
+                        <ion-label>
                             <h5>Documento</h5>
                             <h2>{{ documento }}</h2>
                         </ion-label>
                     </ion-item>
                     <ion-item>
-                        <ion-label color="light">
+                        <ion-label>
                             <h5>Sexo</h5>
                             <h2>{{ sexo }}</h2>
                         </ion-label>
@@ -58,7 +58,7 @@
                 </ion-item>
 
                 <ion-item>
-                    <button class="md rounded block danger" type="button" (click)="cancel()" [disabled]="loading">
+                    <button class="md rounded block danger outline" type="button" (click)="cancel()" [disabled]="loading">
                         Volver
                     </button>
                 </ion-item>

@@ -1,7 +1,7 @@
 .boton-cancelar {
-    --background: #cc2200;
-    --background-activated: #a32800;
-    --background-hover: #e03800;
-    --color: #ffffff;
+    --background: var(--andes-accion-peligro);
+    --background-activated: var(--andes-danger-700);
+    --background-hover: var(--andes-danger-500);
+    --color: var(--andes-texto-sobre-color);
     --border-radius: 50px;
 }

@@ -1,13 +1,5 @@
-$info: #10A6DF;
-$danger: #FC0303;
-$warning: #FF8E1F;
-$grey: #EDEDED;
-$dark: #000000;
-$light: #c0c0c0;
-$success: #95c11f;
-
 .link-pass {
-    color: $grey !important;
+    color: var(--andes-accion-primaria) !important;
     font-size: 1.2rem;
     text-decoration: underline;
     background: none !important;
@@ -15,5 +7,5 @@ $success: #95c11f;
 }
 
 .success {
-    background-color: $success !important;
+    background-color: var(--andes-estado-exito) !important;
 }

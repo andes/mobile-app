@@ -88,8 +88,8 @@
 
 .cuadro-azul {
     text-transform: uppercase;
-    color: #1085e9;
-    border: 1.5px solid #1085e9;
+    color: var(--andes-accion-primaria);
+    border: 1.5px solid var(--andes-accion-primaria);
     border-width: medium;
     padding: 3px 5px;
     display: inline-block;
@@ -97,7 +97,7 @@
 }
 
 .input-redondeado {
-    border: 2px solid white;
+    border: 2px solid var(--andes-borde);
     border-radius: 15px;
     --padding-start: 10px;
     --padding-end: 10px;
@@ -107,11 +107,11 @@
     margin: 0.3rem 0 !important;
     height: 35px;
     font-size: 0.85rem;
-    color: white;
+    color: var(--andes-texto-principal);
 }
 
-.titulo-blanco-negrita {
-    color: white;
+.titulo-negrita {
+    color: var(--andes-texto-principal);
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -135,7 +135,7 @@
         .datos-resumen {
             font-size: 0.85rem;
             font-weight: normal;
-            color: #ffffffb3;
+            color: var(--andes-texto-secundario);
 
             p {
                 margin: 0;
@@ -145,16 +145,16 @@
     }
 }
 
-.titulo-blanco {
-    color: white;
+.texto-titulo {
+    color: var(--andes-texto-principal);
 }
 
 .azul-negrita {
-    color: #1085e9;
+    color: var(--andes-accion-primaria);
 }
 
-.item-borde-blanco {
-    --border-color: #ffffff4a;
+.item-con-borde {
+    --border-color: var(--andes-separador);
 }
 
 .item-sin-borde {
@@ -185,10 +185,10 @@
 }
 
 .boton-cancelar {
-    --background: #cc2200;
-    --background-activated: #a32800;
-    --background-hover: #e03800;
-    --color: #ffffff;
+    --background: var(--andes-accion-peligro);
+    --background-activated: var(--andes-danger-700);
+    --background-hover: var(--andes-danger-500);
+    --color: var(--andes-texto-sobre-color);
     --border-radius: 50px;
 }
 
@@ -202,12 +202,12 @@
     text-align: center;
     margin: 0 auto;
     margin-top: 20px;
-    color: white;
+    color: var(--andes-texto-principal);
 }
 
 .titulo-input {
     margin-left: 20px;
-    color: white !important;
+    color: var(--andes-texto-principal) !important;
     margin-bottom: 5px !important;
     font-size: 1rem !important;
 }
