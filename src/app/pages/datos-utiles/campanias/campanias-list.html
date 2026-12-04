@@ -15,7 +15,7 @@
     <ion-list *ngIf="!loading && campanias?.length > 0">
         <ion-item *ngFor="let campania of campanias" (click)="verCampania(campania)">
             <ion-icon slot="start" name="calendar" size="large" color="primary"></ion-icon>
-            <ion-label color="light">
+            <ion-label>
                 {{campania.asunto}}
             </ion-label>
             <ion-icon slot="end" name="chevron-forward-outline" color="primary"></ion-icon>

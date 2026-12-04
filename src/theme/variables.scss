@@ -1,82 +1,43 @@
 // variables andes
 $font-path: "../assets/fonts";
 
+@import "./tokens.scss";
+
 // Ionic Variables and Theming. For more info, please see:
 // http://ionicframework.com/docs/theming/
 
-/** Ionic CSS Variables **/
+/** Ionic CSS Variables: se toman de la paleta (tokens.scss) **/
 :root {
-  /** primary **/
-  --ion-color-primary: #428bca;
-  --ion-color-primary-rgb: 66, 139, 202;
-  --ion-color-primary-contrast: #ffffff;
-  --ion-color-primary-contrast-rgb: 255, 255, 255;
-  --ion-color-primary-shade: #3a7ab2;
-  --ion-color-primary-tint: #5597cf;
+  // Primary es la única familia de acción: secondary y tertiary se unifican con primary
+  @include ion-color(primary, primary, 600);
+  @include ion-color(secondary, primary, 600);
+  @include ion-color(tertiary, primary, 600);
+  @include ion-color(success, success, 500);
+  @include ion-color(warning, warning, 500);
+  @include ion-color(danger, danger, 600);
+  @include ion-color(dark, neutral, 900);
+  @include ion-color(medium, neutral, 600);
+  @include ion-color(light, neutral, 50, #222428);
+  // Color propio para íconos y datos destacados (uso: color="acento")
+  @include ion-color(acento, accent, 600);
 
-  /** secondary **/
-  --ion-color-secondary: #3dc2ff;
-  --ion-color-secondary-rgb: 61, 194, 255;
-  --ion-color-secondary-contrast: #ffffff;
-  --ion-color-secondary-contrast-rgb: 255, 255, 255;
-  --ion-color-secondary-shade: #36abe0;
-  --ion-color-secondary-tint: #50c8ff;
+  --ion-background-color: var(--andes-fondo);
+  --ion-background-color-rgb: 255, 255, 255;
+  --ion-text-color: var(--andes-texto-principal);
+  --ion-text-color-rgb: 34, 36, 40;
+  --ion-toolbar-background: var(--andes-fondo);
+  --ion-toolbar-color: var(--andes-texto-principal);
+  --ion-item-background: transparent;
+  --ion-border-color: var(--andes-separador);
+}
 
-  /** tertiary **/
-  --ion-color-tertiary: #5260ff;
-  --ion-color-tertiary-rgb: 82, 96, 255;
-  --ion-color-tertiary-contrast: #ffffff;
-  --ion-color-tertiary-contrast-rgb: 255, 255, 255;
-  --ion-color-tertiary-shade: #4854e0;
-  --ion-color-tertiary-tint: #6370ff;
-
-  /** success **/
-  --ion-color-success: #95c11f;
-  --ion-color-success-rgb: 149, 193, 31;
-  --ion-color-success-contrast: #ffffff;
-  --ion-color-success-contrast-rgb: 0, 0, 0;
-  --ion-color-success-shade: #83aa1b;
-  --ion-color-success-tint: #a0c735;
-
-  /** warning **/
-  --ion-color-warning: #ff8d22;
-  --ion-color-warning-rgb: 255, 141, 34;
-  --ion-color-warning-contrast: #ffffff;
-  --ion-color-warning-contrast-rgb: 0, 0, 0;
-  --ion-color-warning-shade: #e07c1e;
-  --ion-color-warning-tint: #ff9838;
-
-  /** danger **/
-  --ion-color-danger: #ec1a73;
-  --ion-color-danger-rgb: 236, 26, 115;
-  --ion-color-danger-contrast: #ffffff;
-  --ion-color-danger-contrast-rgb: 255, 255, 255;
-  --ion-color-danger-shade: #d01765;
-  --ion-color-danger-tint: #ee3181;
-
-  /** dark **/
-  --ion-color-dark: #222428;
-  --ion-color-dark-rgb: 34, 36, 40;
-  --ion-color-dark-contrast: #ffffff;
-  --ion-color-dark-contrast-rgb: 255, 255, 255;
-  --ion-color-dark-shade: #1e2023;
-  --ion-color-dark-tint: #383a3e;
-
-  /** medium **/
-  --ion-color-medium: #92949c;
-  --ion-color-medium-rgb: 146, 148, 156;
-  --ion-color-medium-contrast: #ffffff;
-  --ion-color-medium-contrast-rgb: 255, 255, 255;
-  --ion-color-medium-shade: #808289;
-  --ion-color-medium-tint: #9d9fa6;
-
-  /** light **/
-  --ion-color-light: #f4f5f8;
-  --ion-color-light-rgb: 244, 245, 248;
-  --ion-color-light-contrast: #000000;
-  --ion-color-light-contrast-rgb: 0, 0, 0;
-  --ion-color-light-shade: #d7d8da;
-  --ion-color-light-tint: #f5f6f9;
+.ion-color-acento {
+  --ion-color-base: var(--ion-color-acento);
+  --ion-color-base-rgb: var(--ion-color-acento-rgb);
+  --ion-color-contrast: var(--ion-color-acento-contrast);
+  --ion-color-contrast-rgb: var(--ion-color-acento-contrast-rgb);
+  --ion-color-shade: var(--ion-color-acento-shade);
+  --ion-color-tint: var(--ion-color-acento-tint);
 }
 
 @media (prefers-color-scheme: dark) {

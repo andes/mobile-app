@@ -1,6 +1,6 @@
 <ion-header class="dark" translucent="true">
     <ion-toolbar>
-        <img class="ion-padding-start" slot="start" src="assets/svg/app-logo-blanco.svg" width="42" height="42" />
+        <span class="icono-svg logo-app" slot="start" role="img" aria-label="ANDES"></span>
         <ion-buttons slot="end">
             <ion-menu-button></ion-menu-button>
         </ion-buttons>
@@ -30,9 +30,9 @@
                 <!-- Paciente no logueado -->
                 <section class="fab-container" [ngClass]="{'show': started}" *ngIf="!isProfesional()">
                     <button class="fab-principal home-button" routerLink="/login" [disabled]="isLoggedIn()">
-                        <img class="" src="assets/svg/andes-paciente-in.svg" *ngIf="isLoggedIn() && !familiar" alt="">
-                        <img class="" src="assets/svg/andes-familiar-in.svg" *ngIf="isLoggedIn() && familiar" alt="">
-                        <img class="nologin" src="assets/svg/andes-paciente-out.svg" *ngIf="!isLoggedIn()" alt="">
+                        <span class="icono-svg paciente-in" *ngIf="isLoggedIn() && !familiar"></span>
+                        <span class="icono-svg familiar-in" *ngIf="isLoggedIn() && familiar"></span>
+                        <span class="icono-svg paciente-out nologin" *ngIf="!isLoggedIn()"></span>
                     </button>
                     <ul class="circle-container">
                         <li class="fab-secundario">
@@ -104,7 +104,7 @@
                 <!-- Menu principal Profesional -->
                 <section class="fab-container" [ngClass]="{'show': started}" *ngIf="isProfesional()">
                     <button class="fab-principal home-button">
-                        <img src="assets/svg/andes-profesional-in.svg" alt="">
+                        <span class="icono-svg profesional-in"></span>
                     </button>
                     <ul class="circle-container">
                         <li class="fab-secundario">
@@ -189,19 +189,19 @@
         </ion-row>
     </ion-grid>
     <ion-fab vertical="bottom" horizontal="end" slot="fixed" class="mapa ion-margin-bottom">
-        <ion-label color="light">Puntos de atención</ion-label>
+        <ion-label>Puntos de atención</ion-label>
         <ion-fab-button>
             <ion-icon name="andes-marker-salud"></ion-icon>
         </ion-fab-button>
         <ion-fab-list side="top" class="mapas">
-            <ion-label color="light" (click)="puntosAraucania()">Región Araucanía -
+            <ion-label (click)="puntosAraucania()">Región Araucanía -
                 CL</ion-label>
             <ion-fab-button color="primary" (click)="puntosAraucania()">
-                <ion-icon color="light" name="andes-marker-salud"></ion-icon>
+                <ion-icon color="acento" name="andes-marker-salud"></ion-icon>
             </ion-fab-button>
-            <ion-label color="light" (click)="centrosDeSalud()">Provincia de Neuquén -
+            <ion-label (click)="centrosDeSalud()">Provincia de Neuquén -
                 AR</ion-label>
-            <ion-fab-button color="light" (click)="centrosDeSalud()">
+            <ion-fab-button color="primary" (click)="centrosDeSalud()">
                 <ion-icon color="primary" name="andes-marker-salud"></ion-icon>
             </ion-fab-button>
         </ion-fab-list>

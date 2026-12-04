@@ -1,10 +1,9 @@
-$info: #10A6DF;
-$danger: #FC0303;
-$warning: #FF8E1F;
-$grey: #EDEDED;
-$dark: #000000;
-$light: #c0c0c0;
-$success: #95c11f;
+$info: var(--andes-accion-primaria);
+$danger: var(--andes-estado-peligro);
+$warning: var(--andes-estado-advertencia);
+$grey: var(--andes-superficie-sutil);
+$dark: var(--andes-texto-principal);
+$success: var(--andes-estado-exito);
 
 .titulo-formaciones {
     color: $info !important;

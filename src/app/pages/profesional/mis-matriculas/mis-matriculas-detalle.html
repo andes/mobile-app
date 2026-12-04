@@ -80,7 +80,7 @@
             </ion-item>
             <ion-item *ngIf="estadoMatricula === 'papelesVerificados' || estadoMatricula === 'enTramite' || estadoMatricula === 'suspendida'"
                       lines="none">
-                <button class="md rounded block secondary">Renovar Matrícula</button>
+                <button class="md rounded block disabled" disabled>Renovar Matrícula</button>
             </ion-item>
             <ion-item *ngIf="estadoMatricula === 'vigente'" lines="none">
                 <button class="md rounded block info" (click)="descargarCredencial()">Descargar pdf</button>

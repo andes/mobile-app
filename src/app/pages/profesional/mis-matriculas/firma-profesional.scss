@@ -3,8 +3,13 @@
     margin-bottom: 1rem;
 }
 
+// El fondo blanco es parte de la firma guardada (la imagen se exporta sobre blanco). Sobre el fondo blanco de la app
+// el recuadro se marca con el borde de input del sistema de color (border-strong, 3:1). Se usa box-shadow y no border
+// porque signature_pad toma las coordenadas del borde exterior del canvas y un borde real correría el trazo.
 canvas#signature-pad {
     background: #fff;
     width: 100%;
     cursor: crosshair;
+    border-radius: 8px;
+    box-shadow: 0 0 0 1px var(--andes-neutral-400);
 }
