@@ -1,0 +1,23 @@
+# Dependencias, plataformas y resultados generados localmente.
+node_modules/
+platforms/
+plugins/
+www/
+.angular/
+coverage/
+.git/
+
+# Artefactos y material de firma ajenos a la compilación web.
+**/*.apk
+**/*.aab
+**/*.jks
+**/*.keystore
+**/build-andes.json
+
+# Configuración Firebase y entornos locales: conservar sólo la plantilla.
+**/google-services*.json
+**/GoogleService-Info.plist
+src/environments/*
+!src/environments/environment.ts.example
+**/.env
+**/.env.*

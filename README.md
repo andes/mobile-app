@@ -1,178 +1,375 @@
 ![ANDES](https://github.com/andes/andes.github.io/raw/master/images/logo.png)
 
-## Mobile
+# Mobile
 
-App Mobile para ANDES
+Aplicación Mobile para ANDES desarrollada con Ionic 5, Angular 12.2.x y Cordova. Permite generar aplicaciones Android (APK y AAB) y una versión web.
 
-## Notas
+## Contenido
 
-Como Angular y Angular-CLI son proyectos que están en constante actualización, recomendamos utilizar las versiones específicas detalladas en este documento
+1. [Requisitos del entorno](#1-requisitos-del-entorno)
+2. [Instalación del proyecto](#2-instalación-del-proyecto)
+3. [Configuración de ambientes](#3-configuración-de-ambientes)
+4. [Desarrollo y depuración](#4-desarrollo-y-depuración)
+5. [Generación de APK y AAB](#5-generación-de-apk-y-aab)
+6. [Referencia de scripts](#6-referencia-de-scripts)
+7. [CI/CD](#7-cicd)
+8. [Compatibilidad y consideraciones técnicas](#8-compatibilidad-y-consideraciones-técnicas)
+9. [Resolución de problemas](#9-resolución-de-problemas)
 
-## Requerimientos Android/Linux
-### Instalar Android Studio
-- [Descargar Android Studio](https://developer.android.com/studio/) o usando el instalador de paquetes del sistema
-- Abrir Android Studio y seguir estos pasos:
-    * Ir al menú `File => Settings`
-    * Ir a `System Settings => Android SDK`
-    * Seleccionar `Android 10.0/API Level 29`
-    * Instalar (botón `Apply`)
-### Configurar Android SDK (Linux)
-Agregar al PATH en el archivo ~/.bashrc
+---
+
+## 1. Requisitos del entorno
+
+El entorno de referencia para desarrollo Android en Linux utiliza las siguientes versiones. Respetar las versiones del proyecto para evitar incompatibilidades.
+
+| Herramienta | Versión | Instalación |
+| --- | --- | --- |
+| Node.js | 22.11.0 | NVM (`.nvmrc`) |
+| npm | 10.9.0 | Incluido con Node.js 22.11.0 |
+| Java | 17 | Sistema |
+| Gradle | 8.7 (validado localmente) | Sistema |
+| Android SDK | 37 (`android-37.0`) | Android SDK CLI |
+| Android Build Tools | 37.0.0 | Android SDK CLI |
+| Ionic CLI | 6.12.4 | `npm ci` |
+| Cordova CLI | 10.0.0 | `npm ci` |
+| Cordova Android | 15.1.0 | `npm ci` |
+| Gradle Wrapper | 8.14.2 | Generado por Cordova |
+| Android Gradle Plugin (AGP) | 8.10.1 | Configurado por Cordova |
+
+### Node.js y npm
+
+Con NVM instalado, ejecutar desde la raíz del repositorio:
+
 ```bash
-# ejemplo: export ANDROID_SDK_ROOT="/home/andrrr/Android/Sdk"
-export ANDROID_SDK_ROOT="/home/MI-USUARIO/RUTA/A/ANDROID/Sdk"
-PATH=$PATH:$ANDROID_SDK_ROOT/tools 
-PATH=$PATH:$ANDROID_SDK_ROOT/platform-tools
+nvm install
+nvm use
+node -v    # v22.11.0
+npm -v     # 10.9.0
 ```
-### Licencias
-Para poder generar builds, es necesario aceptar ciertas licencias de uso. Para ello se debe navegar por consola a 
+
+### Android SDK (CLI)
+
+No es necesario instalar Android Studio. Descargar las [Android Command Line Tools para Linux](https://developer.android.com/studio#command-tools) y descomprimirlas con la siguiente estructura:
 
 ```bash
-/home/MI-USUARIO/Android/Sdk/tools/bin
-``` 
-y ejecutar el siguiente comando (aceptar todo):
-
-```bash
-./sdkmanager --licenses
+mkdir -p "$HOME/Android/Sdk/cmdline-tools"
+unzip /ruta/al/archivo_descargado.zip -d "$HOME/Android/Sdk/cmdline-tools"
+mv "$HOME/Android/Sdk/cmdline-tools/cmdline-tools" "$HOME/Android/Sdk/cmdline-tools/latest"
 ```
 
-### Instalar JDK17 (Ubuntu/Mint/Debian)
-Android/Cordova necesitan la versión 8, no funciona con versiones más nuevas. Por tanto, si hay una versión más nueva, primero se desinstala. 
-También se puede instalar [la versión de Oracle](https://www.oracle.com/ar/java/technologies/javase/javase-jdk8-downloads.html).
+Agregar al archivo `~/.bashrc` o `~/.zshrc`:
+
+```bash
+export ANDROID_SDK_ROOT="$HOME/Android/Sdk"
+export ANDROID_HOME="$ANDROID_SDK_ROOT"
+export PATH="$PATH:$ANDROID_SDK_ROOT/platform-tools:$ANDROID_SDK_ROOT/cmdline-tools/latest/bin"
+```
+
+Abrir una nueva terminal o recargar la configuración del shell. Aceptar las licencias e instalar los componentes:
+
+```bash
+sdkmanager --licenses
+sdkmanager --install "platform-tools" "platforms;android-37.0" "build-tools;37.0.0"
+```
+
+La plataforma instalada se identifica como `android-37.0`, aunque Target SDK y Compile SDK sean 37. La versión mínima de Android configurada es API 26.
+
+### Java y Gradle
+
+En Ubuntu/Debian:
+
 ```bash
 sudo apt update
-sudo apt remove openjdk*
-sudo apt install openjdk-8-jdk
+sudo apt install openjdk-17-jdk
+java -version
 ```
 
-### Instalar y configurar Gradle
-- [Descargar la última versión de Gradle](https://gradle.org/releases/).
-- Agregar al PATH en el archivo ~/.bashrc:
-```bash
-export PATH=$PATH:/home/MI-USUARIO/RUTA/A/GRADLE/gradle-X.Y.Z/bin
-```
+Instalar también [Gradle](https://gradle.org/install/) y comprobar su disponibilidad con `gradle -v`. Cordova utiliza el Gradle del sistema para inicializar su wrapper. Se comprobó localmente Gradle 8.7; el wrapper generado utiliza 8.14.2, versión que también se aprovisiona en GitHub Actions. No confundir ambas instalaciones ni utilizar versiones antiguas de Gradle sin comprobar su compatibilidad.
 
-## Instalación dentro del proyecto
-```bash
-cd mobile-app
-```
+---
 
+## 2. Instalación del proyecto
 
-#### Ionic 5
+### Instalación rápida
+
+Una vez instalado el entorno del sistema, clonado el repositorio y preparados `src/environments/environment.ts` y `google-services.json` según la sección siguiente, ejecutar desde la raíz de `mobile-app`:
 
 ```bash
-sudo npm install -g @ionic/cli@6.12.4
+nvm install
+nvm use
+npm ci
+npm run android:dev
 ```
 
-#### Native run para Ionic
-```bash
-sudo npm install -g native-run
-```
+El último comando configura y reconstruye la plataforma Android para desarrollo. No es necesario repetirlo en cada compilación.
 
-#### Cordova y cordova-res (genera íconos y splash screen)
-```bash
-sudo npm install -g cordova@10.0.0 cordova-res
-```
+`npm ci` instala las dependencias según `package-lock.json`. Ionic CLI, Cordova CLI y las demás herramientas npm se instalan localmente, por lo que no requieren instalaciones globales. Al ejecutar comandos desde la terminal, utilizar `npx` para priorizar las versiones instaladas en el proyecto. Los scripts de `package.json` resuelven automáticamente los ejecutables locales.
 
-#### Instalar dependencias
-```
-npm install
-```
-
-### Definir environment
+### Verificación de herramientas
 
 ```bash
-cd src/environments
-cp environment.ts.example environment.ts
-cp environment.ts.example environment.dev.ts
+node -v
+npm -v
+npx ionic --version
+npx cordova --version
+npm run lint
 ```
-Para desarrollo completar el archivo environment.dev.ts
-Para producción completar el archivo environment.ts
 
-### Compilar e iniciar la aplicación
+No se requiere `NODE_OPTIONS=--openssl-legacy-provider`.
 
-1. Generar resources (splash screen, íconos):
+---
+
+## 3. Configuración de ambientes
+
+El proyecto dispone de tres ambientes. Sólo se versiona la plantilla `src/environments/environment.ts.example` dentro del directorio de environments.
+
 ```bash
-cordova-res
-# Nota: se ejecuta sólo la primera vez, o cada vez que se cambie el diseño de íconos o splash screen
+cp src/environments/environment.ts.example src/environments/environment.ts
 ```
 
-2. Agregar platform y correr en dispositivo
+Completar los archivos con los valores proporcionados por el equipo. Preparar los archivos de demo y producción cuando corresponda y disponer de los tres archivos Firebase en la raíz del proyecto con los nombres indicados:
+
+| Ambiente | Configuración Angular | Firebase en la raíz | ID Android |
+| --- | --- | --- | --- |
+| Desarrollo | `src/environments/environment.ts` | `google-services.json` | `org.andesDev.mobile` |
+| Demo | `src/environments/environment.demo.ts` | `google-services-demo.json` | `org.andesDev.mobile` |
+| Producción | `src/environments/environment.prod.ts` | `google-services-prod.json` | `org.andes.mobile` |
+
+### Ambiente Angular y plataforma Android
+
+Son configuraciones diferentes:
+
+- **Angular:** utiliza `environment.ts` por defecto. Las configuraciones `demo` y `production` de `angular.json` reemplazan ese archivo por el correspondiente. `environment.dev.ts` no es el archivo seleccionado para desarrollo.
+- **Android:** el ID, los recursos gráficos y Firebase se configuran mediante los scripts del proyecto. Firebase se copia automáticamente a `platforms/android/app/google-services.json` una vez instalada la plataforma.
+
+### Cambiar de ambiente
+
+| Ambiente de destino | Comando |
+| --- | --- |
+| Desarrollo | `npm run android:dev` |
+| Demo | `npm run android:demo` |
+| Producción | `npm run android:prod` |
+
+Estos comandos ajustan el ID, generan los recursos, eliminan y reinstalan `platforms/android` y copian el Firebase correspondiente.
+
+**Utilizarlos al preparar Android por primera vez, cambiar de ambiente o reconstruir la plataforma.** Para compilaciones sucesivas del mismo ambiente no es necesario reinstalarla. Cambiar únicamente el ID en `config.xml` no actualiza necesariamente los metadatos nativos de una plataforma existente.
+
+No incorporar nuevas credenciales ni configuraciones sensibles al repositorio.
+
+---
+
+## 4. Desarrollo y depuración
+
+### Compilar para desarrollo
+
+Con la plataforma preparada mediante `npm run android:dev`:
+
 ```bash
-ionic cordova platform add android (o ios)
-ionic cordova run android (o ios) 
+npx ionic cordova build android
 ```
 
-### Uso del entorno
+Para trabajar desde el navegador:
+
+```bash
+npx ionic serve
+```
+
+### Ejecutar en un dispositivo físico
+
+Habilitar la depuración USB, conectar el dispositivo con un cable de datos y autorizar el equipo. Comprobar la conexión y ejecutar:
+
+```bash
+adb devices
+npx ionic cordova run android --device
+```
+
+### Live reload
+
+Con el dispositivo y la estación de desarrollo en una red accesible:
+
+```bash
+npx ionic cordova run android -l --external --device
+```
+
+Live reload permite visualizar cambios y utilizar source maps durante la depuración. Para inspeccionar la aplicación desde Chrome, abrir `chrome://inspect/#devices`.
+
+`native-run` no está declarado directamente en el proyecto. Si Ionic solicita instalarlo, revisar su necesidad y compatibilidad antes de incorporarlo.
+
+### Network Security Config
+
+El archivo `resources/android/xml/network_security_config.xml` se incorpora a Android mediante `config.xml`. Su regla actual permite tráfico HTTP para `ip-api`, no para cualquier IP local. Si live reload o una API local no son accesibles, revisar la conectividad y la configuración de seguridad de red antes de modificarla.
+
+### Uso del entorno desde el código
 
 ```typescript
 import { ENV } from '@app/env';
-  ...
-const baseUrl = ENV.API_URL;  
+
+const baseUrl = ENV.API_URL;
 ```
 
-### Generar release para **Android** APK (.apk) y Bundle (.aab)
+---
 
-0. Deben estar presentes los archivos privados `andes-key.jks`, `build-andes.json` (antes era `build.json`) y `google-services.json`
-1. Se debe incrementar la versión en [ionic.config.json](ionic.config.json) según corresponda, por ejemplo:
-    - Si es un fix se incrementa el último número 4.1.4 => 4.1.5
-    - Si es una mejora se incrementa el segundo número 4.1.4 => 4.2.0
-    - Si es un cambio importante en el entorno completo 4.1.4 => 5.0.0
-    - Si es un cambio en una configuración, chore o lint, no incrementa versión
-2. Hacer `commit` de los cambios (así se puede incrementar la versión con `npm`)
-3. Con el directorio de trabajo limpio, ejecutar:
-    1. Release Google Play Desarrollo:
-        - Android APK: `npm run build:demo:android:apk`
-        - Android Bundle (.aab): `npm run build:demo:android:aab`
-    2. Release Google Play Producción:
-        - Android APK: `npm run build:prod:android:apk`
-        - Android Bundle (.aab): `npm run build:prod:android:aab`
-4. Al final del proceso se genera un archivo local —firmado y optimizado— con el nombre "andes{Prod|Demo}-v{X.Y.Z}.{apk|aab}" siendo X.Y.Z la versión configurada en [ionic.config.json](ionic.config.json). Si un archivo con la misma versión ya existe, el proceso de build falla.
-5. La versión **APK** es para pruebas, la versión **Bundle** para Google Play.
+## 5. Generación de APK y AAB
 
-## Tests con Emulador
-En algunas situaciones se requiere correr la app en un emulador con una versión de Android específica. El escenario típico es el de un usuario con una versión de Android (API level) diferente al target.
-A continuación se explica cómo correr un emulador desde la línea de comando para no tener que abrir Android Studio cada vez.
+### Archivos requeridos
 
-### Correr la aplicación en un emulador
-0. [Crear device con Android Studio](https://developer.android.com/studio/run/managing-avds), según la API level, resolución, etcétera que se necesite.
-1. Navegar por línea de comando a la carpeta del SDK `Android/Sdk/tools/bin/` en la carpeta de usuario (la ubicación puede variar en cada sistema).
-2. Ejecutar `./avdmanager list avd` para ver la lista de emuladores disponibles para usar. Si no hay ninguno es porque no hay ninguno creado. A continuación un ejemplo de resultado:
+Además de los archivos de ambiente y Firebase, disponer localmente de:
+
+- `andes-key.jks`: almacén de claves original utilizado para firmar la aplicación.
+- `build-andes.json`: configuración de firma con el formato esperado por los scripts.
+
+El alias utilizado es `andes-release`. Conservar la clave original y no imprimir, versionar ni compartir contraseñas o material de firma.
+
+### Demo
+
 ```bash
-...
-  Name: 3.2_HVGA_slider_ADP1_API_24
-  Device: 3.2in HVGA slider (ADP1) (Generic)
-    Path: /home/andrrr/.android/avd/3.2_HVGA_slider_ADP1_API_24.avd
-  Target: Google APIs (Google Inc.)
-          Based on: Android 7.0 (Nougat) Tag/ABI: google_apis/x86
-    Skin: 320x480
-  Sdcard: 512 MB
+# Preparar Android si se cambia de ambiente o no existe la plataforma
+npm run android:demo
+
+# Generar APK
+npm run build:demo:android:apk
+
+# Generar AAB
+npm run build:demo:android:aab
 ```
-3. Copiar el nombre del avd, en este caso `3.2_HVGA_slider_ADP1_API_24` 
-4. Salir de la carpeta `bin` ejecutando `cd ..`. Ahora estamos en `Android/Sdk/tools/`.
-5. Abrir el emulador con `./emulator -avd 3.2_HVGA_slider_ADP1_API_24`
-6. Correr la app ionic con `ionic cordova run android --emulator -l` (el parámetro `-l` es opcional, implementa _live reload_ si estamos desarrollando).
 
-### Listar, crear y correr emulador con scripts npm
-0. `npm run sdk:install|uninstall --androidApiLevel=NUMERO_API_LEVEL`: Instala/Desinstala un SDK de Android para ser usado en un emulador
-1. `npm run avd:list:avd`: Lista los emuladores actualmente instalados y disponibles para usar
-2. `npm run avd:list:target`: Lista las API level/versiones disponibles para instalar
-3. `npm run avd:list:devices`: Lista los dispositivos virtuales disponibles para instalar
-4. `npm run avd:create --name=NOMBRE_SIMPLE_SIN_ESPACIOS --androidApiLevel=NUMERO_API_LEVEL --deviceName=NOMBRE_DEVICE`:
-5. `npm run avd:run --name=NOMBRE_SIMPLE_SIN_ESPACIOS`:
-6. Podés consultar las [API levels/versiones de Android](https://developer.android.com/studio/releases/platforms)
+### Producción
 
-#### Ejemplo de uso:
 ```bash
-  # Bajar el SDK de API Level 25 (Android 7.1)
-  npm run sdk:install --androidApiLevel=25
+# Preparar Android si se cambia de ambiente o no existe la plataforma
+npm run android:prod
 
-  # Crear un AVD "android7Andes" con la API level 25, modelo "Nexus 6"
-  npm run avd:create --name=android7Andes --androidApiLevel=25 --deviceName="Nexus 6"
+# Generar APK
+npm run build:prod:android:apk
 
-  # Correr el AVD usando el nombre asignado
-  npm run avd:run --name=android7Andes
-
-  # Eliminar el AVD
-  npm run avd:delete --name=android7Andes
+# Generar AAB
+npm run build:prod:android:aab
 ```
+
+Los scripts `build:*` configuran el ambiente, preparan recursos, compilan, firman y verifican. No reconstruyen Android: omitir el comando `android:*` únicamente si la plataforma ya está preparada para el ambiente elegido. No reinstalar entre APK y AAB del mismo ambiente.
+
+Para regresar a desarrollo, ejecutar `npm run android:dev`.
+
+### Artefactos y versionado
+
+Los archivos finales se generan en la raíz del proyecto:
+
+| Ambiente | APK | AAB |
+| --- | --- | --- |
+| Demo | `andesDemo-v{X.Y.Z}.apk` | `andesDemo-v{X.Y.Z}.aab` |
+| Producción | `andesProd-v{X.Y.Z}.apk` | `andesProd-v{X.Y.Z}.aab` |
+
+Los nombres utilizan la versión de `ionic.config.json`. La versión de aplicación y el código de versión de Android se configuran en `config.xml`; la versión de `package.json` corresponde al paquete npm. No asumir que las tres deben coincidir ni cambiar la versión Android sólo para renombrar un artefacto.
+
+### Proceso de firma de APK
+
+1. Cordova genera `platforms/android/app/build/outputs/apk/release/app-release-unsigned.apk`.
+2. `zipalign -P 16` alinea el APK antes de firmarlo y genera `app-release-aligned.apk` en el mismo directorio.
+3. `apksigner` firma un archivo temporal mediante los esquemas v2 y v3.
+4. Se verifican automáticamente ambos esquemas y la alineación.
+5. Sólo después de una verificación exitosa se reemplaza el APK final.
+
+### Proceso de firma de AAB
+
+Cordova genera `platforms/android/app/build/outputs/bundle/release/app-release.aab`. Se firma una copia temporal mediante `jarsigner`, utilizando `SHA256withRSA` y digest `SHA-256`. Se verifica la firma antes de reemplazar el AAB final. No se aplica `zipalign` a un AAB.
+
+Ambos procesos muestran el resultado de la verificación y preservan el artefacto final anterior si falla la firma o verificación (o la alineación en el caso del APK).
+
+### Verificar artefactos existentes
+
+No es necesario volver a compilar ni reconstruir la plataforma:
+
+```bash
+npm run verify:demo:apk
+npm run verify:demo:aab
+npm run verify:prod:apk
+npm run verify:prod:aab
+```
+
+La verificación de firma no equivale a la validación estructural con bundletool ni garantiza la aceptación por Google Play. La alineación ZIP de 16 KB tampoco certifica por sí sola la compatibilidad de eventuales bibliotecas nativas.
+
+---
+
+## 6. Referencia de scripts
+
+En la siguiente tabla, `{ambiente}` representa `dev`, `demo` o `prod`, según los scripts disponibles en `package.json`. Los scripts de release corresponden a demo y producción.
+
+| Script | Finalidad |
+| --- | --- |
+| `config:{ambiente}:id` | Ajusta el ID en `config.xml`. |
+| `config:{ambiente}:firebase` | Copia Firebase a la plataforma Android existente. |
+| `config:{ambiente}` | Ajusta el ID y copia Firebase; no reinstala Android. |
+| `prepare:{ambiente}` | Genera recursos gráficos Android; no instala la plataforma. |
+| `android:reinstall` | Elimina y vuelve a agregar Android; no selecciona Firebase ni recursos. |
+| `android:{ambiente}` | Configura ID, recursos, reinstala Android y copia Firebase. |
+| `compile:{ambiente}:android` | Compila el APK release con la configuración Angular correspondiente. |
+| `bundle:{ambiente}:android` | Genera el AAB release. |
+| `build:{ambiente}:android:apk` | Flujo completo de configuración, compilación, alineación, firma y verificación de APK. |
+| `build:{ambiente}:android:aab` | Flujo completo de configuración, generación, firma y verificación de AAB. |
+| `verify:{ambiente}:apk` / `verify:{ambiente}:aab` | Verifica un artefacto final existente. |
+| `build:browser` | Compilación web utilizada por Docker. |
+| `lint` | Verificación estática del código. |
+
+### Recursos gráficos
+
+`prepare:dev` genera íconos y splash mediante Ionic/Cordova. `prepare:demo` utiliza las fuentes de `resources/demo` y `prepare:prod` los recursos predeterminados. No es necesario regenerarlos en cada compilación de desarrollo; los scripts integrales de release ya incluyen este paso.
+
+---
+
+## 7. CI/CD
+
+| Mecanismo | Archivo | Finalidad |
+| --- | --- | --- |
+| GitHub Actions | `.github/workflows/build.yml` | Lint y build Android sin firma. |
+| CircleCI | `.circleci/config.yml` | Lint y compilación browser. |
+| Docker | `Dockerfile` | Construcción de la versión web de producción. |
+| Publicación de imagen | `.github/workflows/docker-image.yml` | Construcción y publicación mediante el workflow compartido. |
+| Release manual | `.github/workflows/release.yml` | Publicación mediante semantic-release. |
+
+GitHub Actions utiliza Node desde `.nvmrc`, npm 10.9.0, Java 17, Gradle 8.14.2 y SDK/Build Tools 37. Conserva el trigger de push a `main`.
+
+CircleCI utiliza `cimg/node:22.11.0` y cachés asociadas a esa versión. Docker utiliza Node 22.11.0 sobre Alpine 3.20. Los mecanismos de instalación utilizan `npm ci`.
+
+`.dockerignore` excluye dependencias y resultados locales, material de firma, Firebase y configuraciones de ambiente locales, conservando `environment.ts.example` para el build web.
+
+La publicación de imágenes utiliza `andes/shared-workflows/.github/workflows/docker-image.yml@v1`. El release manual utiliza `semantic-release@24.2.9` con Node de `.nvmrc`.
+
+Las comprobaciones estáticas de estas configuraciones no sustituyen la ejecución de los pipelines. No iniciar publicaciones como prueba de compilación.
+
+---
+
+## 8. Compatibilidad y consideraciones técnicas
+
+- **Angular 12 y Node 22:** Angular 12 no declara soporte oficial para Node 22. Los overrides de `webpack` (5.61.0), `loader-utils@2` (2.0.4) y `babel-loader@8` (8.2.4) resuelven las incompatibilidades observadas con OpenSSL. Revisarlos al actualizar Angular; no utilizar OpenSSL legacy como solución permanente.
+- **SDK 37:** `cordova requirements android` puede no reconocer la plataforma `android-37.0` aunque esté instalada correctamente.
+- **AGP:** la versión 8.10.1 puede advertir que Compile SDK 37 supera el nivel cuya compatibilidad declara. La advertencia no demuestra por sí sola una falla de compilación.
+- **AndroidX:** conservar `cordova-plugin-androidx-adapter`, que convierte referencias Android Support aún presentes en otros plugins.
+- **Advertencias heredadas:** pueden aparecer avisos sobre splash, almacenamiento persistente o APIs obsoletas. No modificar configuraciones sólo para ocultarlos.
+- **Scripts antiguos:** `sdk:*`, `avd:*`, `build:demo:apks` y `build:demo:apk` no forman parte del flujo recomendado. Sus rutas o procedimientos requieren revisión antes de utilizarlos.
+
+---
+
+## 9. Resolución de problemas
+
+### Android SDK o Build Tools no encontrados
+
+```bash
+echo "$ANDROID_SDK_ROOT"
+echo "$ANDROID_HOME"
+sdkmanager --list
+sdkmanager --install "platforms;android-37.0" "build-tools;37.0.0"
+```
+
+Consultar la sección de paquetes instalados en la salida de `sdkmanager --list`. Si faltan licencias, ejecutar `sdkmanager --licenses`. Tener presente la diferencia entre `android-37.0` y el nivel de API 37 al interpretar `cordova requirements android`.
+
+### Java o Gradle incompatibles
+
+Comprobar `java -version` y `gradle -v`. Una versión antigua de Gradle puede fallar antes de que Cordova genere el wrapper. Consultar los requisitos del entorno.
+
+### Error después de cambiar el ambiente, plugins o plataforma
+
+Comprobar el ambiente Angular, el ID Android y Firebase. Si aparece un error como `No Java files found that extend CordovaActivity` después de cambiar el ID, reconstruir la plataforma mediante el comando `android:*` correspondiente. Estos comandos eliminan y reinstalan Android; no utilizarlos como paso rutinario de cada build.
+
+### No se reflejan cambios en la aplicación
+
+Utilizar `ionic cordova build` o `ionic cordova run` mediante `npx` para recompilar también el código Angular. Ejecutar solamente Cordova puede reutilizar contenido anterior de `www/`. Para desarrollo interactivo, utilizar live reload.

@@ -18,9 +18,15 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '16.20.0'
+          node-version-file: '.nvmrc'
           cache: 'npm'
-          
+
+      - name: Check Node.js and npm versions
+        run: |
+          node --version
+          npm --version
+          test "$(npm --version)" = '10.9.0'
+
       - name: Clean project
         run: rm -rf node_modules platforms plugins
 
@@ -29,6 +35,15 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.14.2'
+
+      - name: Install Android SDK components
+        run: |
+          printf 'y\n' | "$ANDROID_SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" --install 'platforms;android-37.0' 'build-tools;37.0.0'
 
       - name: Install dependencies
         run: npm ci
@@ -41,16 +56,16 @@ jobs:
         run: npm run lint
 
       - name: Generate Android resources
-        run: npx ionic cordova resources android
+        run: npm run prepare:dev
 
       - name: Add Android platform
-        run: npx ionic cordova platform add android
+        run: npx --no-install ionic cordova platform add android
 
       - name: Copy google-services.json into Android platform
-        run: cp google-services.json platforms/android/app/google-services.json
+        run: npm run config:dev:firebase
 
       - name: Build Android
-        run: npx ionic cordova build android --no-interactive
+        run: npx --no-install ionic cordova build android --no-interactive
 
       - name: Archive build outputs
         uses: actions/upload-artifact@v4
