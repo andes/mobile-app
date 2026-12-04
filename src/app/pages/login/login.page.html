@@ -63,7 +63,7 @@
                 <button class="md rounded block" [class.success]="(email && password) && !loading"
                         [class.disabled]="!email || !password" [disabled]="!email || !password"
                         (click)="login()">{{activacion? 'Activar' : 'Ingresar' }}</button>
-                <button class="md rounded block danger" (click)="activar()">Volver</button>
+                <button class="md rounded block danger outline" (click)="activar()">Volver</button>
             </div>
         </section>
     </ng-container>

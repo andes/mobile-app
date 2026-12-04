@@ -1,10 +1,10 @@
-$celeste: rgb(52, 183, 229);
+$celeste: var(--andes-acento);
 
 .detalle-receta {
     padding: 16px;
     font-size: 13px;
     hr {
-        border-top: 1px solid #627a8a;
+        border-top: 1px solid var(--andes-separador);
         width: 100%;
     }
     ion-item {

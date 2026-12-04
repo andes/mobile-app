@@ -17,33 +17,33 @@
 
 .titulo-principal {
     font-weight: 700;
-    color: #fff;
+    color: var(--andes-texto-principal);
     margin-bottom: 20px;
 }
 
 .texto-descripcion {
-    color: #fff;
+    color: var(--andes-texto-principal);
     line-height: 1.5;
     font-size: 0.95rem;
     margin-bottom: 20px;
 }
 
 .caja-info {
-    background: rgba(255, 255, 255, 0.05);
+    background: var(--andes-superficie-sutil);
     padding: 15px;
     border-radius: 10px;
     margin-bottom: 25px;
 }
 
 .subtitulo-info {
-    color: #fff;
+    color: var(--andes-texto-principal);
     font-weight: 600;
     margin-top: 0;
     margin-bottom: 10px;
 }
 
 .lista-info {
-    color: #c0c0c0;
+    color: var(--andes-texto-secundario);
     padding-left: 20px;
     line-height: 1.6;
     font-size: 0.9rem;
@@ -60,7 +60,7 @@
 }
 
 .texto-alcance {
-    color: #c0c0c0;
+    color: var(--andes-texto-secundario);
     font-size: 0.9rem;
     margin: 0;
     font-style: italic;

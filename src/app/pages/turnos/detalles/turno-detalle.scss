@@ -1,5 +1,3 @@
-$info: #10A6DF;
-
 .margin-left-10 {
     margin-left: 10px;
 }
@@ -46,14 +44,14 @@ small {
 }
 
 .fecha {
-    color: $info;
+    color: var(--andes-texto-principal);
     font-size: 230%;
     font-weight: 500;
 }
 
 .prestacion {
     font-size: 200%;
-    color: #e62179;
+    color: var(--andes-acento);
     overflow: hidden;
 }
 
@@ -64,8 +62,7 @@ small {
 }
 
 hr {
-    border: 0.5px solid white;
-    border-color: white;
+    border: 0.5px solid var(--andes-separador);
 }
 
 .andes-detalle-contenedor-two {
@@ -75,7 +72,7 @@ hr {
 }
 
 .icon-detalle {
-    color: $info;
+    color: var(--andes-acento);
 }
 
 .andes-list-title {

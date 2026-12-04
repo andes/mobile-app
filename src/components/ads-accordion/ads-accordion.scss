@@ -1,25 +1,8 @@
-$colors: (
-    primary: #488aff,
-    secondary: #32db64,
-    danger: #f53d3d,
-    light: #f4f4f4,
-    dark: #222,
-    success: #8cc63f,
-);
-$primary: #428bca;
-$darkblue: #062837;
-$celeste: #b9e5ef;
-$warning: #ff8d22;
-$danger: #ec1a73;
-$info: #00a8e0;
-$success: #95c11f;
-$verde-oscuro: #729905;
-$label-dark: #06caff;
-$icon-dark: #ea1e79;
-$gris: #4e4d4d;
-$light-gris: #707070;
-$violeta: #e33178;
-$celeste-claro: #f4feff;
+// Colores de los tokens semánticos (src/theme/tokens.scss)
+$texto: var(--andes-texto-principal);
+$separador: var(--andes-separador);
+$accion: var(--andes-accion-primaria);
+$light-gris: var(--andes-neutral-600);
 
 .ads-accordion {
     width: 100%;
@@ -27,13 +10,13 @@ $celeste-claro: #f4feff;
     // transition: opacity 1s;
     &.open {
         > .ads-accordion-header {
-            border-bottom: solid 1px $celeste;
+            border-bottom: solid 1px $separador;
             ion-icon {
-                border-color: $info;
-                color: $info;
+                border-color: $accion;
+                color: $accion;
                 transform: rotate(0deg);
                 &.outline {
-                    border: solid $info 2px;
+                    border: solid $accion 2px;
                 }
             }
         }
@@ -41,7 +24,7 @@ $celeste-claro: #f4feff;
         > .ads-accordion-content {
             max-height: 100%;
             padding: 2rem;
-            border-bottom: solid 1px $celeste;
+            border-bottom: solid 1px $separador;
         }
     }
 
@@ -57,10 +40,10 @@ $celeste-claro: #f4feff;
             width: 85%;
 
             .header {
-                color: $celeste;
+                color: $texto;
                 font-weight: 600;
                 :active {
-                    color: $info;
+                    color: $accion;
                 }
             }
 
@@ -72,7 +55,7 @@ $celeste-claro: #f4feff;
 
     .ads-accordion-content {
         text-align: left;
-        color: $celeste;
+        color: $texto;
         max-height: 0;
         // transition: all 1s;
         overflow: hidden;

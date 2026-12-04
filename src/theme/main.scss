@@ -1,7 +1,6 @@
 @use "sass:math";
 :root {
-    --grey-border: #ccc;
-    --ion-text-color: #fff;
+    --grey-border: var(--andes-separador);
 }
 
 .spinner {
@@ -100,7 +99,7 @@
         margin-bottom: 0.6rem;
 
         .blanco {
-            background-color: $celeste-claro;
+            background-color: var(--andes-superficie);
         }
 
         .detectar-line {
@@ -253,7 +252,7 @@
         }
 
         .ligth-blue {
-            color: rgb(6, 195, 228);
+            color: var(--andes-accion-primaria);
         }
     }
 }
@@ -261,7 +260,7 @@
 ion-toolbar {
     .nav-title {
         font-weight: normal !important;
-        color: white;
+        color: var(--andes-texto-principal);
 
         strong {
             font-weight: bold;
@@ -417,7 +416,7 @@ ion-content {
         }
 
         ion-label {
-            color: #ffffff;
+            color: var(--andes-texto-principal);
         }
     }
 
@@ -430,7 +429,7 @@ ion-content {
         }
 
         ion-label {
-            color: #ffffff;
+            color: var(--andes-texto-principal);
         }
     }
 }
@@ -438,21 +437,21 @@ ion-content {
 ion-content[user-data],
 ion-content[personal-data] {
     input {
-        color: #ffffff !important;
+        color: var(--andes-texto-principal) !important;
     }
 
     .input-has-focus .label-md[floating] {
-        color: #ffffff;
+        color: var(--andes-accion-primaria);
     }
 
     .item-md.item-input.input-has-focus .item-inner {
-        border-bottom-color: #ffffff;
-        box-shadow: inset 0 -1px 0 0 #ffffff;
+        border-bottom-color: var(--andes-accion-primaria);
+        box-shadow: inset 0 -1px 0 0 var(--andes-accion-primaria);
     }
 
     .label,
     .select-text {
-        color: white;
+        color: var(--andes-texto-principal);
     }
 
     .item-md.item-input.ng-valid.input-has-value:not(.input-has-focus)
@@ -493,12 +492,12 @@ ion-content[light] {
 }
 
 input::placeholder {
-    color: var(--ion-color-light-shade);
+    color: var(--andes-texto-secundario);
 }
 
 .aviso-legal-content {
-    background-color: rgba(255, 255, 255, 0.25);
-    color: #fff;
+    background-color: var(--andes-superficie-sutil);
+    color: var(--andes-texto-principal);
     text-align: left;
 }
 
@@ -517,7 +516,7 @@ ion-checkbox {
 
 ion-content[rup-adjuntar] {
     text-align: center;
-    color: white;
+    color: var(--andes-texto-principal);
 
     button {
         height: auto !important;
@@ -585,7 +584,7 @@ ion-content[bienvenida] {
     h3 {
         margin-top: 30px;
         font-size: 30px;
-        color: rgb(95, 255, 255);
+        color: var(--andes-texto-principal);
     }
 
     button {
@@ -599,7 +598,7 @@ ion-content[bienvenida] {
 
     .content-username {
         font-size: 25px;
-        color: #08baff;
+        color: var(--andes-acento);
     }
 
     .content-text {
@@ -618,7 +617,7 @@ page-waiting-validation {
 
         ion-icon {
             font-size: 80px; //Preferred size here
-            color: #5eba74;
+            color: var(--andes-estado-exito-texto);
         }
 
         ion-item {
@@ -697,11 +696,11 @@ page-waiting-validation {
         top: 25px;
         left: 25px;
         font-size: 5rem;
-        color: red;
+        color: var(--andes-estado-peligro);
         font-weight: bold;
 
         &.warning {
-            color: yellow;
+            color: var(--andes-estado-advertencia);
         }
     }
 
@@ -750,16 +749,16 @@ page-profile-paciente {
         }
 
         &.opened {
-            border: solid 1px #08baff;
+            border: solid 1px var(--andes-accion-primaria);
             border-bottom: none;
 
             h2 {
-                color: #08baff;
+                color: var(--andes-accion-primaria);
                 font-weight: bold;
             }
 
             ion-icon {
-                color: #08baff;
+                color: var(--andes-accion-primaria);
             }
 
             .item-inner {
@@ -827,8 +826,8 @@ ion-select[full] {
     font-size: 22px;
     font-weight: 400;
     padding: 10px;
-    background-color: #48b5e9;
-    color: white;
+    background-color: var(--andes-accion-primaria);
+    color: var(--andes-texto-sobre-color);
     margin: 1px;
     border-radius: 2px 2px 0 0;
     /* De acordo com o arredondamento dos cantos da infowindow por padrão. */
@@ -855,6 +854,47 @@ ion-select[full] {
     transition: background-color 300ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
+// Íconos SVG de un solo color (logo y fab principal del home). Los archivos son blancos, pensados para el fondo
+// oscuro anterior: se usan como máscara para pintarlos con el color del tema y que se vean sobre el fondo claro
+.icono-svg {
+    display: block;
+    background-color: var(--andes-accion-primaria);
+    -webkit-mask-position: center;
+    mask-position: center;
+    -webkit-mask-size: contain;
+    mask-size: contain;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+
+    &.logo-app {
+        width: 26px;
+        height: 42px;
+        margin-left: 16px;
+        -webkit-mask-image: url(../assets/svg/app-logo-blanco.svg);
+        mask-image: url(../assets/svg/app-logo-blanco.svg);
+    }
+
+    &.paciente-in {
+        -webkit-mask-image: url(../assets/svg/andes-paciente-in.svg);
+        mask-image: url(../assets/svg/andes-paciente-in.svg);
+    }
+
+    &.paciente-out {
+        -webkit-mask-image: url(../assets/svg/andes-paciente-out.svg);
+        mask-image: url(../assets/svg/andes-paciente-out.svg);
+    }
+
+    &.familiar-in {
+        -webkit-mask-image: url(../assets/svg/andes-familiar-in.svg);
+        mask-image: url(../assets/svg/andes-familiar-in.svg);
+    }
+
+    &.profesional-in {
+        -webkit-mask-image: url(../assets/svg/andes-profesional-in.svg);
+        mask-image: url(../assets/svg/andes-profesional-in.svg);
+    }
+}
+
 // FAB refactor
 .fab-container {
     position: relative;
@@ -876,12 +916,12 @@ ion-select[full] {
         border-radius: 50%;
         z-index: 4;
 
-        img {
+        .icono-svg {
             width: 100%;
             height: 100%;
         }
 
-        img.nologin {
+        .nologin {
             animation: pulse 3s infinite;
 
             @keyframes pulse {
@@ -1014,7 +1054,7 @@ ion-select[full] {
             }
 
             .fab-title {
-                color: white;
+                color: var(--andes-texto-principal);
                 font-size: 0.65rem;
                 line-height: 0.9rem;
                 white-space: pre;
@@ -1044,7 +1084,7 @@ ion-content a,
 ion-content button,
 ion-content select,
 ion-content div.btn {
-    color: white;
+    color: var(--andes-accion-primaria);
     position: relative;
     height: 100%;
     transition: all 0.1s;
@@ -1056,8 +1096,16 @@ ion-content div.btn {
     }
 
     // Fondos
+    &.primary,
+    &.info,
+    &.danger,
+    &.warning,
+    &.success {
+        color: var(--andes-texto-sobre-color);
+    }
+
     &.primary {
-        background: $info;
+        background: $primary;
     }
 
     &.info {
@@ -1086,7 +1134,8 @@ ion-content div.btn {
 
     &.outline {
         background: transparent;
-        border: 2px solid white;
+        border: 2px solid var(--andes-accion-primaria);
+        color: var(--andes-accion-primaria);
 
         @include outline-color("danger", $danger);
         @include outline-color("success", $success);
@@ -1154,6 +1203,7 @@ ion-content div.btn {
 
     &.block.rounded.disabled {
         background: $disabled;
+        color: var(--andes-accion-deshabilitada-texto);
     }
 }
 
@@ -1167,8 +1217,8 @@ ion-content .contenedor input {
     // Fondos
     &.outline {
         background: transparent;
-        border: 2px solid white;
-        color: white;
+        border: 2px solid var(--andes-borde);
+        color: var(--andes-texto-principal);
     }
 
     // Dimensiones
@@ -1232,7 +1282,7 @@ ion-content[form-terapeutico] {
         padding: 0 2rem 0 2rem;
 
         .content-last-child {
-            color: white;
+            color: var(--andes-texto-principal);
             border-bottom: solid lightgray 1px;
             font-size: 1.5rem;
             font-weight: 400;
@@ -1255,7 +1305,7 @@ ion-content[form-terapeutico] {
 
     arbolItem.arbol-hijo {
         .ads-accordion .ads-accordion-header > .ads-header-container h2 {
-            color: white;
+            color: var(--andes-texto-principal);
             margin-left: 2rem;
         }
     }
@@ -1555,20 +1605,20 @@ ion-fab.mapa {
         padding: 1rem;
 
         &.icono-text {
-            border: solid 4px $danger;
-            color: $danger;
+            background: var(--andes-fondo-icono-informativo);
+            color: var(--andes-accion-primaria);
         }
 
         &.icono-familiar {
-            border: solid 4px $celeste;
-            color: $celeste;
+            background: var(--andes-fondo-icono-dato);
+            color: var(--andes-acento);
         }
     }
 }
 
 .item-title {
     position: relative;
-    color: white;
+    color: var(--andes-texto-principal);
     font-size: 0.6rem;
     line-height: 1rem;
     text-align: left;
@@ -1596,7 +1646,7 @@ ion-fab.mapa {
 
     .welcome-title {
         font-weight: 300;
-        color: white;
+        color: var(--andes-texto-principal);
         // text-transform: capitalize;
 
         &:after {
@@ -1616,11 +1666,11 @@ ion-fab.mapa {
         margin-top: 0;
 
         &.primary {
-            color: #90dcfc;
+            color: var(--andes-texto-principal);
         }
 
         &.wheat {
-            color: wheat;
+            color: var(--andes-texto-secundario);
         }
     }
 }
@@ -2278,7 +2328,7 @@ ion-menu {
     font-size: 18px;
     margin-left: 50px;
     font-weight: 100;
-    color: #b8d3de;
+    color: var(--andes-texto-secundario);
 }
 
 .andes-container {
