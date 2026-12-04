@@ -183,6 +183,10 @@ adb devices
 npx ionic cordova run android --device
 ```
 
+**Acceso a una API local:** a partir de Android 17, es necesario habilitar manualmente el permiso de **Dispositivos cercanos** desde Ajustes → Aplicaciones → Andes Neuquén → Permisos.
+
+No es necesario agregar la IP del servidor a `network_security_config.xml`.
+
 ### Live reload
 
 Con el dispositivo y la estación de desarrollo en una red accesible:
