@@ -1,4 +1,4 @@
-ARG NODE_VERSION=14-alpine3.17
+ARG NODE_VERSION=22.11.0-alpine3.20
 
 FROM node:${NODE_VERSION}
 ARG ENVIRONMENT=prod
@@ -16,16 +16,11 @@ COPY ./src/environments/environment.ts.example /usr/src/app/src/environments/env
 COPY ./src/environments/environment.ts.example /usr/src/app/src/environments/environment.dev.ts
 COPY ./src/environments/environment.ts.example /usr/src/app/src/environments/environment.prod.ts
 
-RUN npm install -g ionic cordova
-RUN npm install
+RUN npm ci
 
 COPY ./ /usr/src/app/
 
-# @ionic/angular-toolkit pide @angular-devkit/architect en la raíz.
-# npm 6 lo deja anidado dentro de @angular/cli y ng no lo encuentra.
-RUN npm install --no-save @angular-devkit/architect@0.1202.18
-
-RUN sed -i '20i\"baseHref\": \"/mobile/\",' angular.json 
+RUN node -e 'const fs = require("fs"); const file = "angular.json"; const config = JSON.parse(fs.readFileSync(file, "utf8")); config.projects.app.architect.build.options.baseHref = "/mobile/"; fs.writeFileSync(file, JSON.stringify(config, null, 2) + "\n");'
 
 RUN npm run "build:browser"
 
