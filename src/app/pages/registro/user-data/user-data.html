@@ -30,7 +30,7 @@
             <input class="md rounded block outline" placeholder="Confirmar nueva contraseña"
                    formControlName="confirmarPassword" type="password" [formGroup]="formRegistro" autocomplete="off" />
         </div>
-        <ion-text color="light" class="ion-margin-start"
+        <ion-text color="danger" class="ion-margin-start"
                   *ngIf="formRegistro.controls.confirmarPassword.errors?.MatchPassword">
             <small><b>Las contraseñas no coinciden</b></small>
             <hr>
@@ -42,12 +42,12 @@
     </form>
     <ion-list lines="none">
         <ion-item>
-            <ion-icon name="person-outline" color="light" size="large" slot="start"></ion-icon>
+            <ion-icon color="acento" name="person-outline" size="large" slot="start"></ion-icon>
             <ion-label>Recordá que al momento de ingresar, tu usuario es: <b>{{ email }}</b></ion-label>
         </ion-item>
         <ion-item>
-            <ion-icon name="help-circle-outline" color="light" size="large" slot="start"></ion-icon>
-            <ion-text color="light">
+            <ion-icon color="acento" name="help-circle-outline" size="large" slot="start"></ion-icon>
+            <ion-text>
                 Si tenés algún problema con el ingreso, comunicate con nosotros a: <a
                    href="mailto:{{email}}">{{emailAndes}}</a>
             </ion-text>

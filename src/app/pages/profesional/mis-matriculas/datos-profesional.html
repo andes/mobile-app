@@ -21,23 +21,23 @@
                 </ion-avatar>
                 <ion-card-header class="ion-card-header">
                     <ion-card-subtitle class="cuadro-azul">datos personales</ion-card-subtitle>
-                    <ion-card-title class="titulo-blanco-negrita" style="margin-top: 0; line-height: 1.1;">
+                    <ion-card-title class="titulo-negrita" style="margin-top: 0; line-height: 1.1;">
                         {{datos.apellido}}, {{datos.nombre}}
                     </ion-card-title>
                 </ion-card-header>
             </div>
             <ion-card-content>
                 <ion-list [inset]="false" class="no-margin-top">
-                    <ion-item class="item-borde-blanco">
+                    <ion-item class="item-con-borde">
                         <ion-label class="azul-negrita">
                             <b>Documento</b>
-                            <p class="titulo-blanco">{{datos.documento}}</p>
+                            <p class="texto-titulo">{{datos.documento}}</p>
                         </ion-label>
                     </ion-item>
                     <ion-item class="item-sin-borde">
                         <ion-label class="azul-negrita">
                             <b>Sexo</b>
-                            <p class="titulo-blanco">{{datos.sexo}}</p>
+                            <p class="texto-titulo">{{datos.sexo}}</p>
                         </ion-label>
                     </ion-item>
                 </ion-list>
@@ -50,7 +50,7 @@
                 <ion-icon name="document-text"></ion-icon>
             </ion-avatar>
             <ion-card-header>
-                <ion-card-title class="titulo-blanco-negrita">
+                <ion-card-title class="titulo-negrita">
                     <div class="contenedor-resumen">
                         <span class="titulo-resumen">DOMICILIO LEGAL</span>
                         <div class="datos-resumen" *ngIf="domicilioLegal">
@@ -67,14 +67,14 @@
                 <ion-icon name="home"></ion-icon>
             </ion-avatar>
             <ion-card-header>
-                <ion-card-title class="titulo-blanco-negrita">
+                <ion-card-title class="titulo-negrita">
                     <div class="contenedor-resumen">
                         <span class="titulo-resumen">DOMICILIO REAL</span>
                         <div class="datos-resumen" *ngIf="!editarDomReal">
                             <ng-container *ngIf="domicilioReal?.valor">
                                 <p>{{ domicilioReal.valor }}, {{ domicilioReal.ubicacion.localidad.nombre }}</p>
                             </ng-container>
-                            <p *ngIf="!domicilioReal?.valor" class="titulo-blanco">No cargado</p>
+                            <p *ngIf="!domicilioReal?.valor" class="texto-titulo">No cargado</p>
                         </div>
                     </div>
                     <ion-button *ngIf="!editarDomReal" class="boton-editar" color="warning"
@@ -137,14 +137,14 @@
                 <ion-icon name="business"></ion-icon>
             </ion-avatar>
             <ion-card-header>
-                <ion-card-title class="titulo-blanco-negrita">
+                <ion-card-title class="titulo-negrita">
                     <div class="contenedor-resumen">
                         <span class="titulo-resumen">DOMICILIO PROFESIONAL</span>
                         <div class="datos-resumen" *ngIf="!editarDomProfesional">
                             <ng-container *ngIf="domicilioProfesional?.valor">
                                 <p>{{ domicilioProfesional.valor }}, {{ domicilioProfesional.ubicacion.localidad.nombre }}</p>
                             </ng-container>
-                            <p *ngIf="!domicilioProfesional?.valor" class="titulo-blanco">No cargado</p>
+                            <p *ngIf="!domicilioProfesional?.valor" class="texto-titulo">No cargado</p>
                         </div>
                     </div>
                     <ion-button *ngIf="!editarDomProfesional" class="boton-editar" color="warning"
@@ -212,14 +212,14 @@
                 <ion-icon name="call"></ion-icon>
             </ion-avatar>
             <ion-card-header>
-                <ion-card-title class="titulo-blanco-negrita">
+                <ion-card-title class="titulo-negrita">
                     <div class="contenedor-resumen">
                         <span class="titulo-resumen">CONTACTO</span>
                         <div class="datos-resumen" *ngIf="!editarContact">
                             <p *ngIf="email">E-mail: {{ email }}</p>
                             <p *ngIf="celular">Celular: {{ celular }}</p>
                             <p *ngIf="fijo">Tel. Fijo: {{ fijo }}</p>
-                            <p *ngIf="!email && !celular && !fijo" class="titulo-blanco">No cargado</p>
+                            <p *ngIf="!email && !celular && !fijo" class="texto-titulo">No cargado</p>
                         </div>
                     </div>
                     <ion-button *ngIf="!editarContact" class="boton-editar" color="warning"
@@ -234,7 +234,7 @@
                 <ion-input class="input-redondeado" inputmode="text" [(ngModel)]="email" name="email"
                            placeholder="Dirección de e-mail">
                 </ion-input>
-                <ion-text color="light" class="ion-margin-start" *ngIf="!verificarEmail()">
+                <ion-text color="danger" class="ion-margin-start" *ngIf="!verificarEmail()">
                     <small><b>Debe ingresar un formato de email correcto.</b></small>
                 </ion-text>
             </ion-item>
@@ -243,10 +243,10 @@
                 <ion-input class="input-redondeado" inputmode="number" [(ngModel)]="celular" name="celular"
                            placeholder="Número de teléfono móvil">
                 </ion-input>
-                <ion-text color="light" class="ion-margin-start" *ngIf="celular && !verificarCelular()">
+                <ion-text color="danger" class="ion-margin-start" *ngIf="celular && !verificarCelular()">
                     <small><b>Formato incorrecto. Debe ingresar su número sin prefijo 0 y sin 15.</b></small>
                 </ion-text>
-                <ion-text color="light" class="ion-margin-start" *ngIf="!celular">
+                <ion-text color="danger" class="ion-margin-start" *ngIf="!celular">
                     <small><b>Debe ingresar su número de celular, sin 0 y sin 15.</b></small>
                 </ion-text>
             </ion-item>
@@ -255,7 +255,7 @@
                 <ion-input class="input-redondeado" inputmode="number" [(ngModel)]="fijo" name="fijo"
                            placeholder="Número de teléfono fijo">
                 </ion-input>
-                <ion-text color="light" class="ion-margin-start" *ngIf="fijo && !verificarFijo()">
+                <ion-text color="danger" class="ion-margin-start" *ngIf="fijo && !verificarFijo()">
                     <small><b>Formato incorrecto. Debe ingresar números.</b></small>
                 </ion-text>
             </ion-item>

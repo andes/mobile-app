@@ -1,5 +1,5 @@
-$naranja: #ef5c26;
-$celeste: rgb(52, 183, 229);
+$naranja: var(--andes-warning-700);
+$celeste: var(--andes-acento);
 
 ion-icon{
     &.alert {
@@ -44,7 +44,7 @@ page-vacunas {
       .fecha,
       .hora {
         margin-right: 10px;
-        color: #989898;
+        color: var(--andes-texto-secundario);
       }
       .tag {
         height: 100%;
@@ -73,7 +73,7 @@ page-vacunas {
     }
   }
   .footer {
-    color: #979797;
+    color: var(--andes-texto-secundario);
     .text {
       font-weight: 200;
     }
