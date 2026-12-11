@@ -16,6 +16,11 @@ export class ProfileAccountPage implements OnInit {
     formRegistro: FormGroup;
     submit = false;
     expand = false;
+    public mostrarPassword: { [key: string]: boolean } = {};
+
+    public togglePassword(field: string) {
+        this.mostrarPassword[field] = !this.mostrarPassword[field];
+    }
 
     email: string;
     telefono: string;

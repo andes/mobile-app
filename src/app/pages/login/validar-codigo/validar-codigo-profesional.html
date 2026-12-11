@@ -59,27 +59,37 @@
                     (keypress)="onKeyPress($event, 'password')"
                 />
             </div>
-            <div>
+            <div class="password-field">
                 <input
                     class="md rounded block outline"
                     placeholder="Nueva contraseña"
                     formControlName="password"
-                    type="password"
+                    [type]="mostrarPassword['password'] ? 'text' : 'password'"
                     id="password"
                     autocomplete="off"
                     (keypress)="onKeyPress($event, 'verificacionPassword')"
                 />
+                <button type="button" class="password-toggle" (click)="togglePassword('password')"
+                        [attr.aria-label]="mostrarPassword['password'] ? 'Ocultar contraseña' : 'Mostrar contraseña'"
+                        [attr.aria-pressed]="mostrarPassword['password']">
+                    <ion-icon [name]="mostrarPassword['password'] ? 'eye-off-outline' : 'eye-outline'"></ion-icon>
+                </button>
             </div>
-            <div>
+            <div class="password-field">
                 <input
                     class="md rounded block outline"
                     placeholder="Reingrese nueva contraseña"
                     formControlName="verificacionPassword"
                     id="verificacionPassword"
-                    type="password"
+                    [type]="mostrarPassword['verificacionPassword'] ? 'text' : 'password'"
                     autocomplete="off"
                     (keypress)="onKeyPress($event, 'submit-1')"
                 />
+                <button type="button" class="password-toggle" (click)="togglePassword('verificacionPassword')"
+                        [attr.aria-label]="mostrarPassword['verificacionPassword'] ? 'Ocultar contraseña' : 'Mostrar contraseña'"
+                        [attr.aria-pressed]="mostrarPassword['verificacionPassword']">
+                    <ion-icon [name]="mostrarPassword['verificacionPassword'] ? 'eye-off-outline' : 'eye-outline'"></ion-icon>
+                </button>
             </div>
             <button
                 class="md rounded block"
