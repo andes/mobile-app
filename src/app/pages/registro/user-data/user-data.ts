@@ -24,6 +24,11 @@ export class RegistroUserDataPage implements OnInit {
     password: string;
     dataMpi: any = {};
     running = false;
+    public mostrarPassword: { [key: string]: boolean } = {};
+
+    public togglePassword(field: string) {
+        this.mostrarPassword[field] = !this.mostrarPassword[field];
+    }
 
     constructor(
         private toastCtrl: ToastProvider,

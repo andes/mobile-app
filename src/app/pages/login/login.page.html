@@ -28,10 +28,16 @@
                        [(ngModel)]="email" type="email" autoCapitalize="none"
                        (keypress)="onKeyPress($event, 'password')" />
             </div>
-            <div>
+            <div class="password-field">
                 <input class="md rounded block outline"
                        placeholder="{{activacion? 'Código de activación' : 'Clave de andes' }}" id="password"
-                       [(ngModel)]="password" type="password" (keypress)="onKeyPress($event, 'submit')" />
+                       [(ngModel)]="password" [type]="mostrarPassword['password'] ? 'text' : 'password'"
+                       (keypress)="onKeyPress($event, 'submit')" />
+                <button type="button" class="password-toggle" (click)="togglePassword('password')"
+                        [attr.aria-label]="mostrarPassword['password'] ? 'Ocultar contraseña' : 'Mostrar contraseña'"
+                        [attr.aria-pressed]="mostrarPassword['password']">
+                    <ion-icon [name]="mostrarPassword['password'] ? 'eye-off-outline' : 'eye-outline'"></ion-icon>
+                </button>
             </div>
             <ion-row *ngIf="!activacion" class="ion-justify-content-center ion-wrap">
                 <button class="md rounded block" [class.success]="(email && password) && !loading"

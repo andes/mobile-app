@@ -16,7 +16,12 @@ export class RecuperarPasswordPage implements OnInit {
     public displayForm = false;
     public reset: any = {};
     public loading = false;
+    public mostrarPassword: { [key: string]: boolean } = {};
     @ViewChild(IonContent) content: IonContent;
+
+    public togglePassword(field: string) {
+        this.mostrarPassword[field] = !this.mostrarPassword[field];
+    }
 
     constructor(
         private authProvider: AuthProvider,
