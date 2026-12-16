@@ -148,6 +148,9 @@
                 "input": "src/assets",
                 "output": "/assets"
               }
+            ],
+            "include": [
+              "src/**/*.spec.ts"
             ]
           },
           "configurations": {

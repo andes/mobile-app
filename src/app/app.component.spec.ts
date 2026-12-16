@@ -1,46 +1,35 @@
-import { TestBed, async } from '@angular/core/testing';
-import { Platform } from '@ionic/angular';
-import { SplashScreen } from '@ionic-native/splash-screen/ngx';
-import { StatusBar } from '@ionic-native/status-bar/ngx';
 import { AppComponent } from './app.component';
 
 describe('AppComponent', () => {
+    it('inicializa la aplicación cuando la plataforma está lista', async () => {
+        const platform = {
+            backButton: { subscribeWithPriority: jasmine.createSpy('subscribeWithPriority') },
+            ready: jasmine.createSpy('ready').and.returnValue(Promise.resolve()),
+            is: jasmine.createSpy('is').and.returnValue(false),
+        };
+        const authProvider = {
+            user: null,
+            checkAuth: jasmine.createSpy('checkAuth').and.returnValue(Promise.resolve({ user: null, token: null })),
+            logout: jasmine.createSpy('logout'),
+        };
+        const deviceProvider = {
+            remove: jasmine.createSpy('remove').and.returnValue(Promise.resolve()),
+        };
+        const connectivity = { init: jasmine.createSpy('init') };
+        const router = { navigate: jasmine.createSpy('navigate') };
 
-    let statusBarSpy;
-    let splashScreenSpy;
-    let platformReadySpy;
-    let platformSpy;
+        const component = new AppComponent(
+            deviceProvider as any, authProvider as any, platform as any,
+            {} as any, {} as any, {} as any, connectivity as any,
+            {} as any, {} as any, {} as any, router as any, {} as any
+        );
 
-    beforeEach(async(() => {
-        statusBarSpy = jasmine.createSpyObj('StatusBar', ['styleDefault']);
-        splashScreenSpy = jasmine.createSpyObj('SplashScreen', ['hide']);
-        platformReadySpy = Promise.resolve();
-        platformSpy = jasmine.createSpyObj('Platform', { ready: platformReadySpy });
-
-        TestBed.configureTestingModule({
-            declarations: [AppComponent],
-            providers: [
-                { provide: StatusBar, useValue: statusBarSpy },
-                { provide: SplashScreen, useValue: splashScreenSpy },
-                { provide: Platform, useValue: platformSpy },
-            ],
-        }).compileComponents();
-    }));
-
-    it('should create the app', () => {
-        const fixture = TestBed.createComponent(AppComponent);
-        const app = fixture.debugElement.componentInstance;
-        expect(app).toBeTruthy();
+        expect(component).toBeTruthy();
+        expect(platform.backButton.subscribeWithPriority).toHaveBeenCalled();
+        expect(platform.ready).toHaveBeenCalled();
+        await platform.ready();
+        await Promise.resolve();
+        expect(authProvider.checkAuth).toHaveBeenCalled();
+        expect(connectivity.init).toHaveBeenCalled();
     });
-
-    it('should initialize the app', async () => {
-        TestBed.createComponent(AppComponent);
-        expect(platformSpy.ready).toHaveBeenCalled();
-        await platformReadySpy;
-        expect(statusBarSpy.styleDefault).toHaveBeenCalled();
-        expect(splashScreenSpy.hide).toHaveBeenCalled();
-    });
-
-    // TODO: add more tests!
-
 });
