@@ -31,6 +31,7 @@ El entorno de referencia para desarrollo Android en Linux utiliza las siguientes
 | Android SDK | 37 (`android-37.0`) | Android SDK CLI |
 | Android Build Tools | 37.0.0 | Android SDK CLI |
 | Ionic CLI | 6.12.4 | `npm ci` |
+| native-run | 2.1.0 | `npm ci` |
 | Cordova CLI | 10.0.0 | `npm ci` |
 | Cordova Android | 15.1.0 | `npm ci` |
 | Gradle Wrapper | 8.14.2 | Generado por Cordova |
@@ -183,9 +184,7 @@ adb devices
 npx ionic cordova run android --device
 ```
 
-**Acceso a una API local:** a partir de Android 17, es necesario habilitar manualmente el permiso de **Dispositivos cercanos** desde Ajustes → Aplicaciones → Andes Neuquén → Permisos.
-
-No es necesario agregar la IP del servidor a `network_security_config.xml`.
+**Acceso a una API local:** configurar la URL en `src/environments/environment.ts`. En Android 17 o superior, habilitar manualmente el permiso de **Dispositivos cercanos** desde Ajustes → Aplicaciones → Andes Neuquén → Permisos. No es necesario agregar la IP del servidor a `network_security_config.xml`.
 
 ### Live reload
 
@@ -196,12 +195,6 @@ npx ionic cordova run android -l --external --device
 ```
 
 Live reload permite visualizar cambios y utilizar source maps durante la depuración. Para inspeccionar la aplicación desde Chrome, abrir `chrome://inspect/#devices`.
-
-`native-run` no está declarado directamente en el proyecto. Si Ionic solicita instalarlo, revisar su necesidad y compatibilidad antes de incorporarlo.
-
-### Network Security Config
-
-El archivo `resources/android/xml/network_security_config.xml` se incorpora a Android mediante `config.xml`. Su regla actual permite tráfico HTTP para `ip-api`, no para cualquier IP local. Si live reload o una API local no son accesibles, revisar la conectividad y la configuración de seguridad de red antes de modificarla.
 
 ### Uso del entorno desde el código
 
