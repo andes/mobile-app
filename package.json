@@ -163,6 +163,7 @@
         "karma-jasmine": "~3.3.0",
         "karma-jasmine-html-reporter": "^1.5.0",
         "mx.ferreyra.callnumber": "^0.0.2",
+        "native-run": "2.1.0",
         "phonegap-plugin-multidex": "^1.0.0",
         "properties-parser": "^0.3.1",
         "protractor": "~7.0.0",
