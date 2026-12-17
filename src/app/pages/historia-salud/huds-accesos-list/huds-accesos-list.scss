@@ -17,8 +17,8 @@ ion-item.andes-item-static {
 // ── Panel de filtros ──────────────────────────────────────────
 
 .filtros-panel {
-    background: rgba(255, 255, 255, 0.05);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    background: var(--andes-superficie-sutil);
+    border-bottom: 1px solid var(--andes-separador);
     padding: 14px 16px 10px;
 }
 
@@ -26,7 +26,7 @@ ion-item.andes-item-static {
     display: flex;
     align-items: center;
     gap: 6px;
-    color: #fff;
+    color: var(--andes-texto-principal);
     font-size: 0.82rem;
     font-weight: 600;
     text-transform: uppercase;
@@ -51,7 +51,7 @@ ion-item.andes-item-static {
 .filtros-badge {
     margin-left: auto;
     background: var(--ion-color-primary, #0070b4);
-    color: #fff;
+    color: var(--andes-texto-sobre-color);
     border-radius: 12px;
     padding: 1px 8px;
     font-size: 0.78rem;
@@ -86,17 +86,17 @@ ion-item.andes-item-static {
 }
 
 .filtro-label {
-    color: #fff;
+    color: var(--andes-texto-secundario);
     font-size: 0.75rem;
     font-weight: 500;
     letter-spacing: 0.03em;
 }
 
 .filtro-input {
-    background: rgba(0, 0, 0, 0.3);
-    border: 1px solid rgba(255, 255, 255, 0.15);
+    background: var(--andes-superficie);
+    border: 1px solid var(--andes-borde);
     border-radius: 8px;
-    color: #fff;
+    color: var(--andes-texto-principal);
     font-size: 0.85rem;
     padding: 7px 10px;
     width: 100%;
@@ -109,7 +109,7 @@ ion-item.andes-item-static {
     }
 
     // Estilos para el color del texto en el date-picker nativo
-    color-scheme: dark;
+    color-scheme: light;
 }
 
 .filtro-select {
@@ -117,8 +117,8 @@ ion-item.andes-item-static {
     cursor: pointer;
 
     option {
-        background: #1a2b3c;
-        color: #fff;
+        background: var(--andes-superficie);
+        color: var(--andes-texto-principal);
     }
 }
 
@@ -129,7 +129,7 @@ ion-item.andes-item-static {
 }
 
 .filtro-aviso {
-    color: #fff;
+    color: var(--andes-texto-secundario);
     font-size: 0.78rem;
     font-style: italic;
     margin-top: 5px;
@@ -141,9 +141,9 @@ ion-item.andes-item-static {
     align-items: center;
     gap: 5px;
     background: transparent;
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    border: 1px solid var(--andes-borde);
     border-radius: 20px;
-    color: #b0c4de;
+    color: var(--andes-texto-secundario);
     font-size: 0.8rem;
     padding: 5px 12px;
     cursor: pointer;
@@ -151,11 +151,11 @@ ion-item.andes-item-static {
 
     ion-icon {
         font-size: 1rem;
-        color: #e57373;
+        color: var(--andes-estado-peligro);
     }
 
     &:active {
-        background: rgba(255, 255, 255, 0.08);
+        background: var(--andes-superficie-sutil);
     }
 
     &--center {

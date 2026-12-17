@@ -36,6 +36,11 @@ function formatFecha(fecha) {
     return moment(fecha).format('DD/MM/YY');
 }
 
+function nombreMedicamento(medicamento): string {
+    return (medicamento?.esMagistral ? medicamento.magistral?.nombre : medicamento?.concepto?.term)
+        || medicamento?.nombre || '';
+}
+
 function mapObjectToReceta(receta): Receta {
     let estadoLabel = '';
     let estadoColor = '';
@@ -73,7 +78,7 @@ function mapObjectToReceta(receta): Receta {
     }
 
     return {
-        nombreMedicamento: receta.medicamento.concepto.term,
+        nombreMedicamento: nombreMedicamento(receta.medicamento),
         fechaRegistro: formatFecha(receta.fechaRegistro),
         fechaVencimiento: formatFecha(moment(receta.fechaRegistro).add(30, 'days')),
         profesional: `${receta.profesional.nombre} ${receta.profesional.apellido}`,
@@ -81,15 +86,15 @@ function mapObjectToReceta(receta): Receta {
         matriculaProfesional: `${receta.profesional.matricula}`,
         idPrestacion: receta.idPrestacion,
         idRegistro: receta.idRegistro,
-        establecimiento: receta.organizacion.nombre,
-        organizacion: receta.organizacion.nombre,
+        establecimiento: receta.organizacion?.nombre,
+        organizacion: receta.organizacion?.nombre,
         indicaciones: receta.medicamento.dosisDiaria?.dosis && receta.medicamento.dosisDiaria?.intervalo
             ? `${receta.medicamento.dosisDiaria.dosis} cada ${receta.medicamento.dosisDiaria.intervalo.nombre}`
             : 'Sin indicaciones',
         cantDias: receta.medicamento.dosisDiaria?.dias
             ? `durante ${receta.medicamento.dosisDiaria?.dias} días`
             : '',
-        notaMedica: receta.medicamento.dosisDiaria.notaMedica,
+        notaMedica: receta.medicamento.dosisDiaria?.notaMedica,
         estado,
         estadoDispensa,
         tratamientoProlongado: receta.medicamento?.tratamientoProlongado,
@@ -140,15 +145,16 @@ export class RecetasPage implements OnInit {
                             mapObjectToReceta(receta)
                         );
                         this.recetas = this.filterAndProcessRecetas(mapped);
+                        this.inProgress = false;
                     })
                     .catch((error) => {
+                        this.inProgress = false;
                         if (error) {
                             this.toastCtrl.danger(
-                                'Ha ocurrido un error al obtener las categorías.'
+                                'Ha ocurrido un error al obtener las recetas.'
                             );
                         }
                     });
-                this.inProgress = false;
             }
         });
     }

@@ -61,11 +61,14 @@ export class TurnosCalendarioPage implements OnInit {
     }
 
     ionViewDidEnter() {
+        this.confirmado = false;
+        this.editarPhone = false;
+        this.showConfirmationSplash = false;
         this.storage.get('familiar').then((value) => {
             if (value) {
                 this.user = value;
                 this.familiar = true;
-            } else {
+            } else if (this.authService.user?.pacientes?.[0]) {
                 this.user = this.authService.user.pacientes[0];
             }
         });
@@ -106,12 +109,25 @@ export class TurnosCalendarioPage implements OnInit {
         return turno.estado === 'disponible';
     }
 
-    confirmar(agenda, bloque, turno) {
+    async confirmar(agenda, bloque, turno) {
+        if (this.confirmado) {
+            return;
+        }
+        if (!agenda || !bloque || !turno || !this.prestacion) {
+            this.toast.danger('No se pudo confirmar el turno, intente nuevamente');
+            return;
+        }
         this.confirmado = true;
         const prestacion = this.prestacion;
-        const pacienteId = this.user.id;
-        const esHoy = moment(agenda.horaInicio).isSame(moment(), 'day');
-        this.pacienteProvider.get(pacienteId).then(async (paciente: any) => {
+        try {
+            const pacienteId = await this.obtenerPacienteId();
+            if (!pacienteId) {
+                this.confirmado = false;
+                this.toast.danger('No se pudieron obtener los datos del paciente, vuelva a iniciar sesión');
+                return;
+            }
+            const paciente: any = await this.pacienteProvider.get(pacienteId);
+            const esHoy = moment(agenda.horaInicio).isSame(moment(), 'day');
 
             // Datos del paciente
             this.pacienteSave = {
@@ -139,12 +155,20 @@ export class TurnosCalendarioPage implements OnInit {
                 motivoConsulta: ''
             };
 
-            this.agendasProvider.save(datosTurno, { showError: false }).subscribe(() => {
+            const request = this.agendasProvider.save(datosTurno, { showError: false });
+            if (!request) {
+                this.confirmado = false;
+                this.toast.danger('El turno ya no está disponible, seleccione otro turno.');
+                this.refreshAgendas();
+                return;
+            }
+
+            request.subscribe(() => {
                 this.toast.success('Turno asignado correctamente');
                 this.router.navigate(['/home/paciente']);
 
             }, (error) => {
-                if (error.message === 'La agenda ya no está disponible') {
+                if (error?.message === 'La agenda ya no está disponible') {
                     this.toast.danger(error.message, 800);
                     this.confirmado = false;
                     // this.navCtrl.push(TurnosPage);
@@ -154,10 +178,34 @@ export class TurnosCalendarioPage implements OnInit {
                     this.confirmado = false;
                 }
             });
-        }).catch((err) => {
+        } catch (err) {
             this.toast.danger('Error en la confirmación del turno, intente nuevamente');
             this.confirmado = false;
-        });
+        }
+    }
+
+    private async obtenerPacienteId() {
+        if (this.user && this.user.id) {
+            return this.user.id;
+        }
+        const familiar = await this.storage.get('familiar');
+        if (familiar && familiar.id) {
+            this.user = familiar;
+            this.familiar = true;
+            return familiar.id;
+        }
+        const paciente = this.authService.user?.pacientes?.[0];
+        if (paciente && paciente.id) {
+            this.user = paciente;
+            return paciente.id;
+        }
+        const storedUser = await this.storage.get('user');
+        const pacienteGuardado = storedUser?.pacientes?.[0];
+        if (pacienteGuardado && pacienteGuardado.id) {
+            this.user = pacienteGuardado;
+            return pacienteGuardado.id;
+        }
+        return null;
     }
 
     verificarTelefono() {
@@ -177,28 +225,50 @@ export class TurnosCalendarioPage implements OnInit {
     }
 
     cancelar() {
+        this.confirmado = false;
+        this.editarPhone = false;
+        this.showConfirmationSplash = false;
         this.refreshAgendas();
     }
 
-    refreshAgendas() {
-        this.agendas.sort((agendaA, agendaB) => {
-            return new Date(agendaA.horaInicio).getTime() - new Date(agendaB.horaInicio).getTime();
-        });
-        this.agendas.forEach(agenda => {
-            this.agendasProvider.getById(agenda._id).subscribe((agendaRefresh: any) => {
-                const indice = this.agendas.indexOf(agenda);
-                if (indice !== -1) {
-                    this.agendas.splice(indice, 1);
-                }
-                agendaRefresh.cumpleRegla = agenda.cumpleRegla;
+    async refreshAgendas() {
+        this.showConfirmationSplash = false;
 
-                this.agendas.splice(indice, 0, agendaRefresh);
-                this.showConfirmationSplash = false;
+        const idPaciente = await this.obtenerPacienteId();
+        if (!this.prestacion || !this.efector || !idPaciente) {
+            return;
+        }
+
+        const userLocation = await this.storage.get('Geolocation');
+        const query: any = { ...this.prestacion, idPaciente };
+        if (userLocation) {
+            query.userLocation = JSON.stringify(userLocation);
+        }
+
+        this.agendasProvider.getAgendasDisponibles(query).subscribe((efectores: any[]) => {
+            const efectorId = this.efector.id || this.efector._id;
+            const efectorActualizado = (efectores || []).find((efector: any) => {
+                return String(efector.id || efector._id) === String(efectorId);
             });
+
+            if (efectorActualizado) {
+                this.efector = efectorActualizado;
+                this.agendas = (efectorActualizado.agendas || []).filter((agenda: any) => {
+                    return agenda.tipoPrestaciones.some(item => item._id === this.prestacion._id);
+                });
+            }
+
+            this.agendas.sort((agendaA, agendaB) => {
+                return new Date(agendaA.horaInicio).getTime() - new Date(agendaB.horaInicio).getTime();
+            });
+        }, () => {
+            this.showConfirmationSplash = false;
         });
     }
 
     confirmationSplash(agenda, bloque, turno) {
+        this.confirmado = false;
+        this.editarPhone = false;
         this.turnoToShow = {
             fecha: turno.horaInicio,
             prestacion: this.prestacion.term,

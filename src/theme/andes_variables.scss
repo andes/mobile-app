@@ -6,99 +6,28 @@ $colors: (primary: #488aff,
     success: #8cc63f,
     disabled: #c4c4c4,
 );
-$primary: #428bca;
-$darkblue: #062837;
-$celeste: #b9e5ef;
-$warning: #ff8d22;
-$danger: #ec1a73;
-$info: #00a8e0;
-$success: #95c11f;
-$disabled: #c4c4c4;
-$verde-oscuro: #729905;
-$label-dark: #06caff;
-$icon-dark: #ea1e79;
-$gris: #4e4d4d;
-$light-gris: #707070;
-$violeta: #e33178;
-$celeste-claro: #f4feff;
+// Variables heredadas, reasignadas a los tokens semánticos de tokens.scss.
+// Varias se pensaron para el fondo azul oscuro (textos claros); sobre el fondo blanco toman el rol equivalente.
+$primary: var(--andes-accion-primaria);
+$info: var(--andes-accion-primaria); // el celeste "info" se elimina y se unifica con primary
+$darkblue: var(--andes-texto-principal);
+$celeste: var(--andes-acento); // íconos y datos destacados
+$celeste-claro: var(--andes-texto-principal); // era texto blanco sobre el fondo oscuro
+$label-dark: var(--andes-acento);
+$icon-dark: var(--andes-acento);
+$violeta: var(--andes-acento);
+$gris: var(--andes-texto-secundario);
+$light-gris: var(--andes-neutral-600);
+$success: var(--andes-estado-exito);
+$verde-oscuro: var(--andes-success-700);
+$warning: var(--andes-estado-advertencia);
+$danger: var(--andes-estado-peligro);
+$disabled: var(--andes-accion-deshabilitada-fondo);
 
 // Mixins
-// Background - azul oscuro
-@mixin background-gradient($color-1, $color-2, $color-3) {
-    --ion-background-color: $color-1;
-    --ion-toolbar-background: $color-1;
-    --background: $color-1;
-    background-color: $color-1;
-    background: -moz-linear-gradient(left, $color-1 0%, $color-2 55%, $color-3 71%) !important;
-    background: -webkit-gradient(left top,
-            right top,
-            color-stop(0%, $color-1),
-            color-stop(55%, $color-2),
-            color-stop(71%, $color-3)) !important;
-    background: -webkit-linear-gradient(left, $color-1 0%, $color-2 55%, $color-3 71%) !important;
-    background: -o-linear-gradient(left, $color-1 0%, $color-2 55%, $color-3 71%) !important;
-    background: -ms-linear-gradient(left, $color-1 0%, $color-2 55%, $color-3 71%) !important;
-    background: linear-gradient(to right, $color-1 0%, $color-2 55%, $color-3 71%) !important;
-    filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#006790', endColorstr='#043750', GradientType=1) !important;
-}
-
-// Background - azul claro
-@mixin light($color-1, $color-2, $color-3) {
-    --ion-background-color: $color-1;
-    --ion-toolbar-background: $color-1;
-    --background: $color-1;
-    background: $color-1;
-    background: -moz-linear-gradient(left, $color-1 0%, $color-2 55%, $color-3 71%);
-    background: -webkit-gradient(left top,
-            right top,
-            color-stop(0%, $color-1),
-            color-stop(55%, $color-2),
-            color-stop(71%, $color-3));
-    background: -webkit-linear-gradient(left, $color-1 0%, $color-2 55%, $color-3 71%);
-    background: -o-linear-gradient(left, $color-1 0%, $color-2 55%, $color-3 71%);
-    background: -ms-linear-gradient(left, $color-1 0%, $color-2 55%, $color-3 71%);
-    background: linear-gradient(to right, $color-1 0%, $color-2 55%, $color-3 71%);
-    filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#006890', endColorstr='#17a6df', GradientType=1);
-}
-
-// Background - violeta
-@mixin violeta($color-1, $color-2, $color-3) {
-    --ion-background-color: $color-1;
-    --ion-toolbar-background: $color-1;
-    --background: $color-1;
-    background: $color-1;
-    background: -moz-linear-gradient(left, $color-1 0%, $color-2 55%, $color-3 71%);
-    background: -webkit-gradient(left top,
-            right top,
-            color-stop(0%, $color-1),
-            color-stop(55%, $color-2),
-            color-stop(71%, $color-3));
-    background: -webkit-linear-gradient(left, $color-1 0%, $color-2 55%, $color-3 71%);
-    background: -o-linear-gradient(left, $color-1 0%, $color-2 55%, $color-3 71%);
-    background: -ms-linear-gradient(left, $color-1 0%, $color-2 55%, $color-3 71%);
-    background: linear-gradient(to right, $color-1 0%, $color-2 55%, $color-3 71%);
-    filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#941b80', endColorstr='#652680', GradientType=1);
-}
-
 @mixin outline-color($name, $color) {
     &.#{$name} {
         border-color: $color;
         color: $color;
     }
-}
-
-@mixin familiar($grados, $color-1, $color-2, $color-3) {
-    --ion-background-color: $color-1;
-    --background: $color-1;
-    background: $color-1 !important;
-    background: -moz-linear-gradient(35deg, $color-1 0%, $color-2 55%, $color-3 71%) !important;
-    background: -webkit-gradient(35deg,
-            color-stop(0%, $color-1),
-            color-stop(55%, $color-2),
-            color-stop(71%, $color-3)) !important;
-    background: -webkit-linear-gradient(35deg, $color-1 0%, $color-2 55%, $color-3 71%) !important;
-    background: -o-linear-gradient(35deg, $color-1 0%, $color-2 55%, $color-3 71%) !important;
-    background: -ms-linear-gradient(35deg, $color-1 0%, $color-2 55%, $color-3 71%) !important;
-    background: linear-gradient(35deg, $color-1 0%, $color-2 55%, $color-3 71%) !important;
-    filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#941b80', endColorstr='#f4a47e', GradientType=1) !important;
 }

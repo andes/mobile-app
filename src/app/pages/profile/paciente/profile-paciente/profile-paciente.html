@@ -11,18 +11,18 @@
                 </ion-avatar>
                 <ion-card-header class="ion-card-header">
                     <ion-card-subtitle class="cuadro-azul">datos personales</ion-card-subtitle>
-                    <ion-card-title class="titulo-blanco-negrita" style="margin-top: 0; line-height: 1.1;">
+                    <ion-card-title class="titulo-negrita" style="margin-top: 0; line-height: 1.1;">
                         {{ paciente.apellido }}, {{ paciente.nombre }}
                     </ion-card-title>
                 </ion-card-header>
             </div>
             <ion-card-content>
                 <ion-list [inset]="false" class="no-margin-top">
-                    <ion-item class="item-borde-blanco">
+                    <ion-item class="item-con-borde">
                         <ion-label class="azul-negrita">
                             <b>Nombre autopercibido</b>
-                            <p class="titulo-blanco" *ngIf="paciente.alias">{{ paciente.alias }}</p>
-                            <p class="titulo-blanco" *ngIf="!paciente.alias">¿Cómo querés ser llamado por tu equipo
+                            <p class="texto-titulo" *ngIf="paciente.alias">{{ paciente.alias }}</p>
+                            <p class="texto-titulo" *ngIf="!paciente.alias">¿Cómo querés ser llamado por tu equipo
                                 médico?
                             </p>
                         </ion-label>
@@ -30,26 +30,26 @@
                                     size="small">Editar
                         </ion-button>
                     </ion-item>
-                    <ion-item class="item-borde-blanco">
+                    <ion-item class="item-con-borde">
                         <ion-label class="azul-negrita">
                             <b>Género</b>
-                            <p class="titulo-blanco" *ngIf="paciente.genero">{{ paciente.genero }}</p>
-                            <p class="titulo-blanco" *ngIf="!paciente.genero">{{ paciente.sexo }}</p>
+                            <p class="texto-titulo" *ngIf="paciente.genero">{{ paciente.genero }}</p>
+                            <p class="texto-titulo" *ngIf="!paciente.genero">{{ paciente.sexo }}</p>
                         </ion-label>
                         <ion-button *ngIf="!editarDom" class="boton-editar" color="warning" (click)="editarGenero()"
                                     size="small">Editar
                         </ion-button>
                     </ion-item>
-                    <ion-item class="item-borde-blanco">
+                    <ion-item class="item-con-borde">
                         <ion-label class="azul-negrita">
                             <b>Documento</b>
-                            <p class="titulo-blanco">{{ paciente.documento }}</p>
+                            <p class="texto-titulo">{{ paciente.documento }}</p>
                         </ion-label>
                     </ion-item>
                     <ion-item class="item-sin-borde">
                         <ion-label class="azul-negrita">
                             <b>Fecha de nacimiento</b>
-                            <p class="titulo-blanco">{{ paciente.fechaNacimiento | date: "dd/MM/yyyy" }}</p>
+                            <p class="texto-titulo">{{ paciente.fechaNacimiento | date: "dd/MM/yyyy" }}</p>
                         </ion-label>
                     </ion-item>
                 </ion-list>
@@ -60,7 +60,7 @@
                 <ion-icon name="home"></ion-icon>
             </ion-avatar>
             <ion-card-header>
-                <ion-card-title class="titulo-blanco-negrita">
+                <ion-card-title class="titulo-negrita">
                     <div class="contenedor-resumen">
                         <span class="titulo-resumen">Domicilio</span>
                         <div class="datos-resumen" *ngIf="paciente?.direccion?.length && paciente.direccion[0].valor">
@@ -86,7 +86,7 @@
                 <ion-icon name="people"></ion-icon>
             </ion-avatar>
             <ion-card-header>
-                <ion-card-title class="titulo-blanco-negrita">
+                <ion-card-title class="titulo-negrita">
                     <div class="contenedor-resumen">
                         <span class="titulo-resumen">Contacto</span>
                         <div class="datos-resumen" *ngIf="paciente?.contacto?.length">
