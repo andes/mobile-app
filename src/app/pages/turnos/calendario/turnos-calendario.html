@@ -53,7 +53,7 @@
                     <ng-container *ngIf="esBloqueValido(bloque, agenda)">
                         <ng-container *ngFor="let turno of bloque.turnos">
                             <ion-item *ngIf="disponible(turno)">
-                                <ion-icon color="light" slot="start" name="andes-horario"></ion-icon>
+                                <ion-icon color="acento" slot="start" name="andes-horario"></ion-icon>
                                 <ion-label>
                                     <h3>
                                         Horario disponible: {{turno.horaInicio | date: "HH:mm"}} hs
@@ -119,10 +119,10 @@
                     <ion-icon name="checkmark"></ion-icon>
                 </ion-button>
             </ion-row>
-            <ion-text color="light" class="ion-margin-start" *ngIf="!telefono">
+            <ion-text color="danger" class="ion-margin-start" *ngIf="!telefono">
                 <small><b>Debe ingresar su número de celular, sin 0 y sin 15.</b></small>
             </ion-text>
-            <ion-text color="light" class="ion-margin-start" *ngIf="telefono && !verificarTelefono()">
+            <ion-text color="danger" class="ion-margin-start" *ngIf="telefono && !verificarTelefono()">
                 <small><b>Formato incorrecto. Debe ingresar su número sin prefijo 0 y sin 15.</b></small>
                 <hr>
             </ion-text>
@@ -135,10 +135,10 @@
             {{ turnoToShow.nota }}
         </div>
         <div>
-            <button class="md rounded success block" expand="block" [disabled]="confirmado"
+            <button type="button" class="md rounded success block" expand="block" [disabled]="confirmado"
                     [class.disabled]="confirmado"
                     (click)="confirmar(turnoToShow.a, turnoToShow.b, turnoToShow.t)">Confirmar</button>
-            <button class="md rounded danger block" (click)="cancelar()">Cancelar</button>
+            <button type="button" class="md rounded danger outline block" (click)="cancelar()">Cancelar</button>
         </div>
     </div>
 </ion-content>

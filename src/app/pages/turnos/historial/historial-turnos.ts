@@ -20,6 +20,7 @@ interface Turno {
 @Component({
     selector: 'app-historial-turnos',
     templateUrl: 'historial-turnos.html',
+    styleUrls: ['historial-turnos.scss'],
 })
 
 export class HistorialTurnosPage implements OnInit {
